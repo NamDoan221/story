@@ -1,0 +1,167 @@
+<app-page-header
+  roman="III"
+  eyebrow="nav.map"
+  title="map.title"
+  subtitle="map.subtitle"
+/>
+
+<div class="container map-layout">
+  <!-- SVG MAP (simplified Vietnam) -->
+  <div class="map-wrap">
+    <div class="vietnam-map">
+
+      <!-- Hand-drawn-feel Vietnam outline — three flowing regions with cardinal compass -->
+      <svg viewBox="0 0 240 640" class="vn-svg" xmlns="http://www.w3.org/2000/svg" role="img"
+           aria-label="Bản đồ Việt Nam">
+        <defs>
+          <!-- Hairline crosshatch hatch pattern for inactive regions -->
+          <pattern id="vn-hatch" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="6" stroke="currentColor" stroke-width="0.4" opacity="0.25"/>
+          </pattern>
+          <!-- Soft drop shadow for the country outline -->
+          <filter id="vn-shadow" x="-10%" y="-10%" width="120%" height="120%">
+            <feGaussianBlur stdDeviation="2"/>
+          </filter>
+        </defs>
+
+        <!-- Compass rose, top-left -->
+        <g class="vn-compass" transform="translate(36 56)" opacity="0.55">
+          <circle r="18" fill="none" stroke="currentColor" stroke-width="0.6"/>
+          <path d="M0,-20 L3,-3 L20,0 L3,3 L0,20 L-3,3 L-20,0 L-3,-3 Z"
+                fill="currentColor" opacity="0.55"/>
+          <text y="-26" text-anchor="middle" font-size="7" fill="currentColor"
+                font-family="'JetBrains Mono', monospace" letter-spacing="0.2em">N</text>
+          <text y="32" text-anchor="middle" font-size="7" fill="currentColor"
+                font-family="'JetBrains Mono', monospace" letter-spacing="0.2em">S</text>
+        </g>
+
+        <!-- NORTH — block: Đồng bằng Bắc Bộ + ngón cái Hà Giang chĩa lên -->
+        <path
+          class="region-path north-path"
+          [class.active]="activeRegion() === 'north'"
+          (click)="selectRegion('north')"
+          d="M 90,18
+             C 110,8 138,8 156,18
+             L 178,26 L 188,42 L 196,68 L 192,96
+             L 180,118 L 168,134 L 154,144
+             L 138,150 L 122,158 L 108,166
+             L 92,168 L 76,158 L 62,140 L 56,118
+             L 58,94 L 64,72 L 74,52 L 86,32 Z" />
+        <!-- Hà Giang tab (the karst-topped northernmost peninsula sticking up) -->
+        <path
+          class="region-path north-path"
+          [class.active]="activeRegion() === 'north'"
+          (click)="selectRegion('north')"
+          d="M 116,8 L 132,4 L 134,18 L 124,22 Z" />
+
+        <!-- CENTRAL — long narrow ribbon following the Trường Sơn range -->
+        <path
+          class="region-path central-path"
+          [class.active]="activeRegion() === 'central'"
+          (click)="selectRegion('central')"
+          d="M 108,166
+             C 122,170 138,172 154,170
+             L 168,180 L 174,196 L 178,216
+             L 180,240 L 178,266 L 172,294
+             L 162,326 L 152,358 L 140,388
+             L 128,408 L 116,418
+             L 106,408 L 100,388 L 98,356
+             L 100,322 L 106,290 L 116,256
+             L 122,222 L 116,192 Z" />
+
+        <!-- SOUTH — Mekong delta bulge -->
+        <path
+          class="region-path south-path"
+          [class.active]="activeRegion() === 'south'"
+          (click)="selectRegion('south')"
+          d="M 116,418
+             C 128,422 144,430 158,440
+             L 170,452 L 174,468 L 168,484 L 156,498
+             L 138,506 L 120,514 L 102,520
+             L 84,522 L 70,516 L 60,506 L 58,488
+             L 64,470 L 78,452 L 92,438 L 106,426 Z" />
+
+        <!-- Cà Mau cape — southernmost tip -->
+        <path
+          class="region-path south-path"
+          [class.active]="activeRegion() === 'south'"
+          (click)="selectRegion('south')"
+          d="M 90,522 L 100,530 L 96,544 L 82,544 Z" />
+
+        <!-- Phú Quốc island, southwest -->
+        <ellipse
+          class="region-path south-path"
+          [class.active]="activeRegion() === 'south'"
+          (click)="selectRegion('south')"
+          cx="30" cy="494" rx="11" ry="16" />
+
+        <!-- Côn Đảo cluster, south -->
+        <circle class="region-path south-path" cx="138" cy="540" r="3"
+                [class.active]="activeRegion() === 'south'"
+                (click)="selectRegion('south')" />
+
+        <!-- Region labels — italic display caption -->
+        <text x="124" y="92"  class="vn-label">{{ 'map.northSvg' | translate }}</text>
+        <text x="142" y="280" class="vn-label">{{ 'map.centralSvg' | translate }}</text>
+        <text x="116" y="476" class="vn-label">{{ 'map.southSvg' | translate }}</text>
+        <text x="30"  y="518" class="vn-label vn-label-sm">{{ 'map.phuQuoc' | translate }}</text>
+
+        <!-- Dotted bearing line connecting north-south, like an old marine chart -->
+        <line x1="124" y1="170" x2="124" y2="416" class="vn-bearing"/>
+
+        <!-- Scale bar — bottom-left -->
+        <g class="vn-scale" transform="translate(20 600)">
+          <line x1="0" y1="0" x2="80" y2="0" stroke="currentColor" stroke-width="0.8"/>
+          <line x1="0" y1="-3" x2="0" y2="3" stroke="currentColor" stroke-width="0.8"/>
+          <line x1="40" y1="-3" x2="40" y2="3" stroke="currentColor" stroke-width="0.8"/>
+          <line x1="80" y1="-3" x2="80" y2="3" stroke="currentColor" stroke-width="0.8"/>
+          <text x="0" y="14" font-size="7" fill="currentColor"
+                font-family="'JetBrains Mono', monospace" letter-spacing="0.18em">0 — 500km</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- DESTINATION LIST -->
+  <div class="dest-panel">
+    @if (activeRegion(); as region) {
+      <div class="dest-list">
+        <h2>
+          {{ regionKey(region) | translate }}
+          <button class="clear-btn" (click)="selectRegion(null)" aria-label="Bỏ chọn">
+            <app-icon name="x" size="14" />
+          </button>
+        </h2>
+        <div class="dest-cards">
+          @for (d of destinationsForPanel(); track d.id) {
+            <a class="dest-item" [routerLink]="['/destinations', d.slug]">
+              <div class="item-img" [style.background-image]="'url(' + d.coverImage + ')'"></div>
+              <div class="item-info">
+                <strong>{{ d.name | localize }}</strong>
+                <span class="meta-item"><app-icon name="map-pin" size="12" /> {{ d.province }}</span>
+                <span class="meta-item"><app-icon name="star-filled" size="12" /> {{ d.rating }}</span>
+              </div>
+              <span class="item-arrow"><app-icon name="arrow-right" size="16" /></span>
+            </a>
+          }
+        </div>
+      </div>
+    } @else {
+      <div class="region-list">
+        <h2>{{ 'common.selectRegion' | translate }}</h2>
+        @for (r of regions; track r.id) {
+          <button class="region-card" (click)="selectRegion(r.id)" [style.border-left-color]="r.color">
+            <span class="r-icon" [style.color]="r.color">
+              <app-icon [name]="r.icon" size="22" />
+            </span>
+            <div>
+              <strong>{{ regionKey(r.id) | translate }}</strong>
+              <span>{{ r.destinations.length }} {{ 'common.destinations' | translate }}</span>
+            </div>
+            <span class="r-arrow"><app-icon name="arrow-right" size="16" /></span>
+          </button>
+        }
+      </div>
+    }
+  </div>
+</div>

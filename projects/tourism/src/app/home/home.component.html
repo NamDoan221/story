@@ -1,0 +1,391 @@
+<!-- HERO SECTION -->
+<section class="hero" appCursorFollow variant="lotus" [size]="56">
+  @for (img of heroImages; track $index) {
+    <div
+      class="hero-bg"
+      [class.active]="heroIdx() === $index"
+      [style.background-image]="'url(' + img + ')'"
+    ></div>
+  }
+  <div class="hero-overlay" aria-hidden="true"></div>
+  <div class="hero-grain" aria-hidden="true"></div>
+  <!-- Curve divider blending hero into stats bar -->
+  <svg class="hero-divider" viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0,80 C360,10 1080,10 1440,80 L1440,80 L0,80 Z" fill="currentColor" />
+  </svg>
+
+  <!-- Magazine masthead — top of hero -->
+  <div class="masthead" aria-hidden="false">
+    <div class="masthead-rule"></div>
+    <div class="masthead-inner">
+      <span class="ms-vol numeric">Vol. {{ issue.volume.toString().padStart(2, '0') }} · No. {{ issue.roman }}</span>
+      <span class="ms-title italic-display">Khám Phá Quarterly</span>
+      <span class="ms-date numeric">{{ issue.seasonVi }} · {{ issue.seasonEn }} {{ issue.year }}</span>
+    </div>
+    <div class="masthead-rule"></div>
+  </div>
+
+  <div class="hero-content">
+    <p class="hero-tagline">{{ 'home.heroWelcome' | translate }}</p>
+    <app-bilingual-heading
+      level="h1"
+      align="center"
+      tone="dark"
+      key="home.heroTitle"
+    />
+    <p class="hero-subtitle">{{ 'home.heroSubtitle' | translate }}</p>
+    <div class="hero-search" role="search">
+      <span class="hero-search-icon" aria-hidden="true">
+        <app-icon name="search" size="20" />
+      </span>
+      <input
+        type="text"
+        class="search-input"
+        [placeholder]="'home.searchPlaceholder' | translate"
+        [(ngModel)]="searchQuery"
+        (keyup.enter)="onSearch()"
+        [attr.aria-label]="'home.searchPlaceholder' | translate"
+      />
+      <button class="search-btn" (click)="onSearch()">
+        {{ 'common.search' | translate }}
+      </button>
+    </div>
+    <div class="hero-tags">
+      <a routerLink="/destinations" [queryParams]="{type: 'beach'}" class="hero-tag">{{ 'home.tagBeach' | translate }}</a>
+      <a routerLink="/destinations" [queryParams]="{type: 'mountain'}" class="hero-tag">{{ 'home.tagMountain' | translate }}</a>
+      <a routerLink="/destinations" [queryParams]="{type: 'cultural'}" class="hero-tag">{{ 'home.tagCulture' | translate }}</a>
+      <a routerLink="/destinations" [queryParams]="{region: 'north'}" class="hero-tag">{{ 'home.tagNorth' | translate }}</a>
+    </div>
+  </div>
+
+  <div class="hero-dots" role="tablist" aria-label="Hero slides">
+    @for (img of heroImages; track $index) {
+      <button
+        class="dot"
+        [class.active]="heroIdx() === $index"
+        (click)="heroIdx.set($index)"
+        [attr.aria-label]="'Slide ' + ($index + 1)"
+        [attr.aria-selected]="heroIdx() === $index"
+        role="tab"
+      ></button>
+    }
+  </div>
+</section>
+
+<!-- STATS BAR — number poetry, stacked verse -->
+<section class="stats-bar" aria-label="Vietnam by the numbers">
+  <div class="stats-inner">
+    <p class="stats-eyebrow italic-display">Việt Nam · qua những con số <span class="numeric">·</span> Vietnam by the numbers</p>
+    <div class="stats-verse">
+      <div class="verse-line">
+        <span #statValue class="verse-num numeric" data-target="34">0</span>
+        <span class="verse-label">đơn vị cấp tỉnh <em class="verse-en italic-display">— first-level divisions</em></span>
+      </div>
+      <div class="verse-line">
+        <span #statValue class="verse-num numeric" data-target="3260" data-suffix="km">0</span>
+        <span class="verse-label">bờ biển trải dài <em class="verse-en italic-display">— of coast unfurling</em></span>
+      </div>
+      <div class="verse-line">
+        <span #statValue class="verse-num numeric" data-target="8">0</span>
+        <span class="verse-label">di sản UNESCO <em class="verse-en italic-display">— UNESCO heritage sites</em></span>
+      </div>
+      <div class="verse-line">
+        <span #statValue class="verse-num numeric" data-target="54">0</span>
+        <span class="verse-label">dân tộc anh em <em class="verse-en italic-display">— ethnic communities</em></span>
+      </div>
+      <div class="verse-line verse-coda">
+        <span class="verse-num numeric">01</span>
+        <span class="verse-label">dấu trên hộ chiếu <em class="verse-en italic-display">— stamp on your passport</em></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AD: Leaderboard top -->
+<div class="container">
+  <app-ad-banner size="leaderboard" [label]="'ad.leaderboardTour' | translate" />
+</div>
+
+<!-- FEATURED DESTINATIONS -->
+<section class="section section-opener" data-chapter="I">
+  <div class="container">
+    <div class="section-header">
+      <div class="sh-text">
+        <p class="section-label"><span class="section-roman numeric">I</span> · {{ 'home.featuredLabel' | translate }}</p>
+        <app-bilingual-heading level="h2" key="home.featuredTitle" />
+      </div>
+      <a routerLink="/destinations" class="see-all">
+        {{ 'common.seeAll' | translate }}
+        <app-icon name="arrow-right" size="16" />
+      </a>
+    </div>
+    <div class="dest-grid">
+      @for (dest of featured(); track dest.id; let i = $index) {
+        @if (i === 0) {
+          <a class="dest-card dest-card-hero" [routerLink]="['/destinations', dest.slug]">
+            <div class="dest-img-hero" [style.background-image]="'url(' + dest.coverImage + ')'">
+              <span class="dest-region">{{ regionIkey(dest.region) | translate }}</span>
+              <div class="dest-stamp">
+                <app-stamp-seal
+                  size="compact"
+                  tone="light"
+                  [label]="dest.name.vi"
+                  [code]="regionCode(dest.region)"
+                />
+              </div>
+              <div class="dest-rating">
+                <app-icon name="star-filled" size="13" />
+                <span>{{ dest.rating }}</span>
+              </div>
+              <div class="dest-hero-body">
+                <span class="dest-hero-tag">{{ 'home.featuredPick' | translate }}</span>
+                <h3>{{ dest.name | localize }}</h3>
+                <p>{{ dest.excerpt | localize }}</p>
+                <div class="dest-meta dest-meta-hero">
+                  <span class="meta-item"><app-icon name="map-pin" size="14" /> {{ dest.province }}</span>
+                  <span class="meta-item"><app-icon name="wallet" size="14" /> {{ 'common.from' | translate }} {{ (dest.budget.min / 1000).toFixed(0) }}k</span>
+                </div>
+              </div>
+            </div>
+          </a>
+        } @else {
+          <a class="dest-card" appTilt [tiltMax]="6" [routerLink]="['/destinations', dest.slug]">
+            <div class="dest-img" [style.background-image]="'url(' + dest.coverImage + ')'">
+              <span class="dest-region">{{ regionIkey(dest.region) | translate }}</span>
+              <div class="dest-stamp dest-stamp-sm">
+                <app-stamp-seal
+                  size="compact"
+                  tone="light"
+                  [label]="dest.name.vi"
+                  [code]="regionCode(dest.region)"
+                />
+              </div>
+              <div class="dest-rating">
+                <app-icon name="star-filled" size="13" />
+                <span>{{ dest.rating }}</span>
+              </div>
+            </div>
+            <div class="dest-info">
+              <h3>{{ dest.name | localize }}</h3>
+              <p>{{ dest.excerpt | localize }}</p>
+              <div class="dest-meta">
+                <span class="meta-item">
+                  <app-icon name="map-pin" size="14" />
+                  {{ dest.province }}
+                </span>
+                <span class="meta-item">
+                  <app-icon name="wallet" size="14" />
+                  {{ 'common.from' | translate }} {{ (dest.budget.min / 1000).toFixed(0) }}k
+                </span>
+              </div>
+            </div>
+          </a>
+        }
+      }
+    </div>
+  </div>
+</section>
+
+<app-section-ornament variant="fleuron" />
+
+<!-- INTERACTIVE FEATURES PROMO -->
+<section class="features-promo">
+  <div class="container">
+    <div class="features-grid">
+      <a routerLink="/interactive/map" class="feature-card map-card">
+        <div class="feature-icon"><app-icon name="map" size="32" /></div>
+        <h3>{{ 'home.mapTitle' | translate }}</h3>
+        <p>{{ 'home.mapDesc' | translate }}</p>
+        <span class="feature-cta">
+          {{ 'home.mapCta' | translate }}
+          <app-icon name="arrow-right" size="14" />
+        </span>
+      </a>
+      <a routerLink="/interactive/quiz" class="feature-card quiz-card">
+        <div class="feature-icon"><app-icon name="target" size="32" /></div>
+        <h3>{{ 'home.quizTitle' | translate }}</h3>
+        <p>{{ 'home.quizDesc' | translate }}</p>
+        <span class="feature-cta">
+          {{ 'home.quizCta' | translate }}
+          <app-icon name="arrow-right" size="14" />
+        </span>
+      </a>
+      <a routerLink="/interactive/planner" class="feature-card planner-card">
+        <div class="feature-icon"><app-icon name="calendar" size="32" /></div>
+        <h3>{{ 'home.plannerTitle' | translate }}</h3>
+        <p>{{ 'home.plannerDesc' | translate }}</p>
+        <span class="feature-cta">
+          {{ 'home.plannerCta' | translate }}
+          <app-icon name="arrow-right" size="14" />
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- LATEST ARTICLES -->
+<section class="section bg-light section-opener" data-chapter="II">
+  <div class="container">
+    <div class="section-header">
+      <div class="sh-text">
+        <p class="section-label"><span class="section-roman numeric">II</span> · {{ 'home.articlesLabel' | translate }}</p>
+        <app-bilingual-heading level="h2" key="home.articlesTitle" />
+      </div>
+      <a routerLink="/blog" class="see-all">
+        {{ 'common.seeAll' | translate }}
+        <app-icon name="arrow-right" size="16" />
+      </a>
+    </div>
+    <div class="article-grid">
+      @for (art of articles(); track art.id) {
+        <a class="article-card" [routerLink]="['/blog', art.slug]">
+          <div class="article-img" [style.background-image]="'url(' + art.coverImage + ')'">
+            <span class="article-cat">{{ categoryKey(art.category) | translate }}</span>
+          </div>
+          <div class="article-body">
+            <h3>{{ art.title | localize }}</h3>
+            <p>{{ art.excerpt | localize }}</p>
+            <div class="article-meta">
+              <span class="meta-item">
+                <app-icon name="user" size="14" />
+                {{ art.author }}
+              </span>
+              <span class="meta-item">
+                <app-icon name="clock" size="14" />
+                {{ art.readTime }} {{ 'common.minRead' | translate }}
+              </span>
+            </div>
+          </div>
+        </a>
+      }
+    </div>
+  </div>
+</section>
+
+<app-section-ornament variant="lotus" />
+
+<!-- AD: Rectangle mid-page -->
+<div class="container ad-mid">
+  <app-ad-banner size="rectangle" [label]="'ad.rectangleHotel' | translate" />
+</div>
+
+<!-- AFFILIATE BOOKING -->
+<section class="section affiliate-section section-opener" data-chapter="III">
+  <div class="container">
+    <div class="section-header">
+      <div class="sh-text">
+        <p class="section-label"><span class="section-roman numeric">III</span> · {{ 'home.bookLabel' | translate }}</p>
+        <app-bilingual-heading level="h2" key="home.bookTitle" />
+      </div>
+    </div>
+    <div class="affiliate-grid">
+      <a href="https://www.agoda.com/?cid=1844104" target="_blank" rel="nofollow noopener" class="affiliate-card brand-agoda">
+        <div class="aff-logo" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="22" cy="22" r="22" fill="#5392F9"/>
+            <text x="22" y="29" text-anchor="middle" font-family="'Be Vietnam Pro', sans-serif" font-size="20" font-weight="700" fill="#fff">a.</text>
+          </svg>
+        </div>
+        <div class="aff-info">
+          <strong>Agoda</strong>
+          <span>{{ 'home.agodaDesc' | translate }}</span>
+        </div>
+        <span class="aff-btn">
+          {{ 'home.btnSearch' | translate }}
+          <app-icon name="arrow-right" size="14" />
+        </span>
+      </a>
+      <a href="https://www.booking.com/?aid=2311236" target="_blank" rel="nofollow noopener" class="affiliate-card brand-booking">
+        <div class="aff-logo" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="22" cy="22" r="22" fill="#003580"/>
+            <text x="22" y="29" text-anchor="middle" font-family="'Be Vietnam Pro', sans-serif" font-size="20" font-weight="800" fill="#feba02">B.</text>
+          </svg>
+        </div>
+        <div class="aff-info">
+          <strong>Booking.com</strong>
+          <span>{{ 'home.bookingDesc' | translate }}</span>
+        </div>
+        <span class="aff-btn">
+          {{ 'home.btnSearch' | translate }}
+          <app-icon name="arrow-right" size="14" />
+        </span>
+      </a>
+      <a href="https://www.klook.com/vi/?aid=..." target="_blank" rel="nofollow noopener" class="affiliate-card brand-klook">
+        <div class="aff-logo" aria-hidden="true">
+          <svg width="44" height="44" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="22" cy="22" r="22" fill="#FF5722"/>
+            <text x="22" y="29" text-anchor="middle" font-family="'Be Vietnam Pro', sans-serif" font-size="20" font-weight="700" fill="#fff">K</text>
+          </svg>
+        </div>
+        <div class="aff-info">
+          <strong>Klook</strong>
+          <span>{{ 'home.klookDesc' | translate }}</span>
+        </div>
+        <span class="aff-btn">
+          {{ 'home.btnExplore' | translate }}
+          <app-icon name="arrow-right" size="14" />
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<app-section-ornament variant="rule" />
+
+<!-- NEWSLETTER -->
+<app-newsletter />
+
+<!-- REGION EXPLORER -->
+<section class="section regions-section section-opener" data-chapter="IV">
+  <div class="motif-lotus" aria-hidden="true">
+    <svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g stroke="currentColor" stroke-width="1.2" fill="none" opacity="0.7">
+        <path d="M100 180 C100 140 130 110 160 100 C130 90 100 60 100 20 C100 60 70 90 40 100 C70 110 100 140 100 180Z"/>
+        <path d="M100 180 C60 160 30 130 20 100 C50 110 80 130 100 180Z"/>
+        <path d="M100 180 C140 160 170 130 180 100 C150 110 120 130 100 180Z"/>
+        <path d="M100 20 L100 0"/>
+        <circle cx="100" cy="100" r="6"/>
+      </g>
+    </svg>
+  </div>
+  <div class="container">
+    <div class="section-header center">
+      <div class="sh-text">
+        <p class="section-label"><span class="section-roman numeric">IV</span> · {{ 'home.regionsLabel' | translate }}</p>
+        <app-bilingual-heading level="h2" align="center" key="home.regionsTitle" />
+      </div>
+    </div>
+    <div class="region-grid bento">
+      <a routerLink="/destinations" [queryParams]="{region: 'central'}"
+         class="region-card central region-large" appParallax [parallaxSpeed]="0.3">
+        <div class="region-overlay"></div>
+        <div class="region-content">
+          <span class="region-eyebrow">{{ 'home.regionCentralEyebrow' | translate }}</span>
+          <h3>{{ 'home.centralCardTitle' | translate }}</h3>
+          <p>{{ 'home.centralCardDesc' | translate }}</p>
+          <span class="region-cta">
+            {{ 'common.explore' | translate }}
+            <app-icon name="arrow-right" size="14" />
+          </span>
+        </div>
+      </a>
+      <a routerLink="/destinations" [queryParams]="{region: 'north'}"
+         class="region-card north" appParallax [parallaxSpeed]="0.25">
+        <div class="region-overlay"></div>
+        <div class="region-content">
+          <h3>{{ 'home.northCardTitle' | translate }}</h3>
+          <p>{{ 'home.northCardDesc' | translate }}</p>
+        </div>
+      </a>
+      <a routerLink="/destinations" [queryParams]="{region: 'south'}"
+         class="region-card south" appParallax [parallaxSpeed]="0.25">
+        <div class="region-overlay"></div>
+        <div class="region-content">
+          <h3>{{ 'home.southCardTitle' | translate }}</h3>
+          <p>{{ 'home.southCardDesc' | translate }}</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>

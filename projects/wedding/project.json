@@ -1,0 +1,57 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "wedding",
+  "projectType": "application",
+  "generators": {},
+  "sourceRoot": "projects/wedding/src",
+  "prefix": "app",
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:application",
+      "options": {
+        "outputPath": "dist/wedding",
+        "index": "projects/wedding/src/index.html",
+        "polyfills": [],
+        "tsConfig": "projects/wedding/tsconfig.app.json",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "projects/wedding/src/assets",
+            "output": "/assets"
+          }
+        ],
+        "styles": [
+          "projects/wedding/src/styles.css"
+        ],
+        "scripts": [],
+        "browser": "projects/wedding/src/main.ts"
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            { "type": "initial", "maximumWarning": "2mb", "maximumError": "5mb" },
+            { "type": "anyComponentStyle", "maximumWarning": "6kb", "maximumError": "10kb" }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "namedChunks": true
+        }
+      },
+      "defaultConfiguration": "production",
+      "outputs": ["{options.outputPath}"]
+    },
+    "serve": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "configurations": {
+        "production": { "buildTarget": "wedding:build:production" },
+        "development": { "buildTarget": "wedding:build:development" }
+      },
+      "defaultConfiguration": "development",
+      "options": { "port": 4203 }
+    }
+  }
+}

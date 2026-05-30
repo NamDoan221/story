@@ -1,0 +1,121 @@
+<div class="quiz-page">
+  <div class="quiz-bg-orb" aria-hidden="true"></div>
+  <div class="quiz-bg-orb quiz-bg-orb-2" aria-hidden="true"></div>
+
+  <div class="quiz-header">
+    <span class="quiz-eyebrow">
+      <app-icon name="target" size="14" />
+      Quiz cá nhân hóa
+    </span>
+    <h1>{{ 'quiz.title' | translate }}</h1>
+    <p>{{ 'quiz.subtitle' | translate }}</p>
+  </div>
+
+  @if (results().length === 0) {
+    <!-- QUIZ FLOW -->
+    <div class="quiz-container">
+      <div class="progress-wrap">
+        <div class="progress-bar" [style.width.%]="progress()"></div>
+      </div>
+      <p class="progress-label">{{ 'quiz.question' | translate }} {{ step() + 1 }} / {{ questions.length }}</p>
+
+      <!-- QUESTION CARD (frosted glass) -->
+      <div class="question-card">
+        @if (step() > 0) {
+          <button class="back-btn" type="button" (click)="goBack()" aria-label="Quay lại">
+            <app-icon name="arrow-left" size="14" />
+            <span>Quay lại</span>
+          </button>
+        }
+        <h2>{{ questions[step()].question | localize }}</h2>
+        <div class="options-grid">
+          @for (opt of questions[step()].options; track opt.value) {
+            <button class="option-btn" (click)="answer(opt.value)">
+              <span class="opt-label">{{ opt.label | localize }}</span>
+              <span class="opt-arrow" aria-hidden="true">
+                <app-icon name="arrow-right" size="16" />
+              </span>
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+  } @else {
+    <!-- RESULTS -->
+    @if (results(); as recommendations) {
+      <div class="result-container">
+        <span class="result-badge">
+          <app-icon name="sparkles" size="14" />
+          Kết quả gợi ý
+        </span>
+        <h2>{{ 'quiz.resultTitle' | translate }}</h2>
+
+        <div class="compare-grid">
+          @for (rec of recommendations; track rec.destination.id; let i = $index) {
+            <div class="result-card" [class.primary]="i === 0">
+              @if (i === 0) {
+                <span class="primary-crown" aria-hidden="true">
+                  <app-icon name="crown" size="16" />
+                </span>
+              }
+              <div class="result-img" [style.background-image]="'url(' + rec.destination.coverImage + ')'">
+                <div class="res-overlay" aria-hidden="true"></div>
+                <div class="res-content">
+                  <span class="rank-badge">#{{ i + 1 }} · {{ rec.score }} điểm</span>
+                  <h3>{{ rec.destination.name | localize }}</h3>
+                  <p>{{ rec.destination.province }}</p>
+                  <div class="res-rating">
+                    <app-icon name="star-filled" size="13" />
+                    {{ rec.destination.rating }}
+                    <span class="dot-sep" aria-hidden="true">·</span>
+                    Tin cậy {{ trustScore(rec) }}%
+                  </div>
+                </div>
+              </div>
+              <div class="result-info">
+                <p>{{ rec.destination.excerpt | localize }}</p>
+                <div class="trip-cost">
+                  <app-icon name="wallet" size="14" />
+                  <div>
+                    <span>Ước tính chuyến đi</span>
+                    <strong>{{ (rec.estimatedTripCost.min / 1000).toFixed(0) }}k - {{ (rec.estimatedTripCost.max / 1000).toFixed(0) }}k VNĐ</strong>
+                  </div>
+                </div>
+                <div class="result-highlights">
+                  @for (reason of rec.reasons; track $index) {
+                    <div class="res-highlight">
+                      <app-icon name="check" size="14" />
+                      {{ reason | localize }}
+                    </div>
+                  }
+                  @for (caution of rec.cautions; track $index) {
+                    <div class="res-caution">
+                      <app-icon name="alert" size="14" />
+                      {{ caution | localize }}
+                    </div>
+                  }
+                </div>
+                <div class="result-actions">
+                  <a [routerLink]="['/destinations', rec.destination.slug]" class="btn-explore">
+                    {{ 'quiz.explore' | translate }}
+                    <app-icon name="arrow-right" size="14" />
+                  </a>
+                  <a routerLink="/interactive/planner" [queryParams]="plannerParams(rec)" class="btn-plan">
+                    <app-icon name="calendar" size="14" />
+                    Tạo lịch trình
+                  </a>
+                </div>
+              </div>
+            </div>
+          }
+        </div>
+        <div class="result-actions center">
+          <button class="btn-retry" (click)="restart()">
+            <app-icon name="refresh" size="14" />
+            {{ 'quiz.retry' | translate }}
+          </button>
+        </div>
+      </div>
+    }
+  }
+</div>

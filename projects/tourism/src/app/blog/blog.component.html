@@ -1,0 +1,70 @@
+<app-page-header
+  roman="II"
+  eyebrow="nav.blog"
+  [breadcrumb]="breadcrumb"
+  title="blog.title"
+  subtitle="blog.subtitle"
+/>
+
+<div class="container content-area">
+  <!-- CATEGORY TABS -->
+  <div class="cat-tabs">
+    @for (c of categories; track c.value) {
+      <button class="cat-tab" [class.active]="catFilter() === c.value" (click)="catFilter.set(c.value)">
+        {{ c.labelKey | translate }}
+      </button>
+    }
+  </div>
+
+  <!-- SEARCH -->
+  <div class="blog-search">
+    <input type="text" [placeholder]="'blog.searchPlaceholder' | translate" [(ngModel)]="search" />
+  </div>
+
+  <app-ad-banner size="leaderboard" />
+
+  @if (filtered().length > 0) {
+    <!-- FEATURED FIRST -->
+    @if (filtered()[0]; as first) {
+      <a class="article-featured" [routerLink]="['/blog', first.slug]">
+        <div class="featured-img" [style.background-image]="'url(' + first.coverImage + ')'"></div>
+        <div class="featured-overlay" aria-hidden="true"></div>
+        <span class="feat-cat">{{ categoryKey(first.category) | translate }}</span>
+        <div class="featured-body">
+          <span class="feat-eyebrow">Bài viết nổi bật</span>
+          <h2>{{ first.title | localize }}</h2>
+          <p>{{ first.excerpt | localize }}</p>
+          <div class="article-meta">
+            <span class="meta-item"><app-icon name="user" size="14" /> {{ first.author }}</span>
+            <span class="meta-item"><app-icon name="calendar" size="14" /> {{ first.publishedAt }}</span>
+            <span class="meta-item"><app-icon name="clock" size="14" /> {{ first.readTime }} {{ 'common.minRead' | translate }}</span>
+          </div>
+        </div>
+      </a>
+    }
+
+    <!-- REST -->
+    <div class="article-grid">
+      @for (art of filtered().slice(1); track art.id) {
+        <a class="article-card" [routerLink]="['/blog', art.slug]">
+          <div class="art-img" [style.background-image]="'url(' + art.coverImage + ')'">
+            <span class="art-cat">{{ categoryKey(art.category) | translate }}</span>
+          </div>
+          <div class="art-body">
+            <h3>{{ art.title | localize }}</h3>
+            <p>{{ art.excerpt | localize }}</p>
+            <div class="article-meta">
+              <span class="meta-item"><app-icon name="user" size="14" /> {{ art.author }}</span>
+              <span class="meta-item"><app-icon name="clock" size="14" /> {{ art.readTime }} {{ 'common.min' | translate }}</span>
+            </div>
+          </div>
+        </a>
+      }
+    </div>
+  } @else {
+    <div class="empty">
+      <app-icon name="inbox" size="48" />
+      <p>{{ 'blog.empty' | translate }}</p>
+    </div>
+  }
+</div>

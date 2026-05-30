@@ -1,0 +1,83 @@
+<app-page-header
+  roman="I"
+  eyebrow="nav.destinations"
+  [breadcrumb]="breadcrumb"
+  title="common.allDestTitle"
+  subtitle="common.allDestSubtitle"
+/>
+
+<div class="container content-area">
+  <!-- FILTERS -->
+  <div class="filter-bar">
+    <div class="search-wrap">
+      <input
+        type="text"
+        class="filter-search"
+        [placeholder]="'common.searchDestPlaceholder' | translate"
+        [(ngModel)]="search"
+      />
+    </div>
+    <div class="filter-selects">
+      <select class="filter-select" [(ngModel)]="regionFilter">
+        @for (r of regions; track r.value) {
+          <option [value]="r.value">{{ r.labelKey | translate }}</option>
+        }
+      </select>
+      <select class="filter-select" [(ngModel)]="typeFilter">
+        @for (t of types; track t.value) {
+          <option [value]="t.value">{{ t.labelKey | translate }}</option>
+        }
+      </select>
+    </div>
+    <div class="filter-count">
+      {{ filtered().length }} {{ 'common.destinations' | translate }}
+    </div>
+  </div>
+
+  <app-ad-banner size="leaderboard" />
+
+  <!-- GRID -->
+  @if (filtered().length > 0) {
+    <div class="dest-grid">
+      @for (dest of filtered(); track dest.id) {
+        <a class="dest-card" [routerLink]="['/destinations', dest.slug]">
+          <div class="dest-img" [style.background-image]="'url(' + dest.coverImage + ')'">
+            <div class="dest-badges">
+              <span class="badge-region">{{ regionLabelKey(dest.region) | translate }}</span>
+            </div>
+            <div class="dest-types">
+              @for (t of dest.type.slice(0,2); track t) {
+                <span class="badge-type"><app-icon [name]="getTypeIcon(t)" size="14" /></span>
+              }
+            </div>
+            <div class="dest-rating">
+              <app-icon name="star-filled" size="13" />
+              <span>{{ dest.rating }} ({{ dest.reviewCount.toLocaleString() }})</span>
+            </div>
+          </div>
+          <div class="dest-body">
+            <h3>{{ dest.name | localize }}</h3>
+            <p class="dest-excerpt">{{ dest.excerpt | localize }}</p>
+            <div class="dest-footer">
+              <span class="meta-item"><app-icon name="map-pin" size="14" /> {{ dest.province }}</span>
+              <span class="meta-item"><app-icon name="clock" size="14" /> {{ dest.travelTime | localize }}</span>
+            </div>
+            <div class="dest-budget">
+              <app-icon name="wallet" size="14" />
+              <span>{{ 'common.budgetFrom' | translate }}</span>
+              <strong>{{ (dest.budget.min / 1000).toFixed(0) }}k — {{ (dest.budget.max / 1000).toFixed(0) }}k VNĐ</strong>
+            </div>
+          </div>
+        </a>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <app-icon name="search-x" size="48" />
+      <p>{{ 'common.notFoundDest' | translate }}</p>
+      <button (click)="search.set(''); regionFilter.set(''); typeFilter.set('')">
+        {{ 'common.clearFilters' | translate }}
+      </button>
+    </div>
+  }
+</div>

@@ -1,0 +1,192 @@
+<app-page-header
+  roman="IV"
+  eyebrow="footer.tools"
+  title="widgets.title"
+  subtitle="widgets.subtitle"
+/>
+
+<div class="container tools-grid">
+
+  <!-- BUDGET CALCULATOR -->
+  <div class="tool-card">
+    <div class="tool-header">
+      <span class="tool-icon"><app-icon name="calculator" size="22" /></span>
+      <h2>{{ 'widgets.budgetTitle' | translate }}</h2>
+      <button class="tool-reset" type="button" (click)="resetBudget()" aria-label="Reset">
+        <app-icon name="refresh" size="14" />
+      </button>
+    </div>
+    <div class="tool-body">
+      <div class="calc-row">
+        <label>{{ 'widgets.travelDays' | translate }}</label>
+        <input type="number" [(ngModel)]="days" min="1" max="30" />
+        <span>{{ 'common.days' | translate }}</span>
+      </div>
+      <div class="calc-row">
+        <label>{{ 'widgets.accommodation' | translate }}</label>
+        <input type="number" [(ngModel)]="accommodation" min="0" step="50" />
+        <span>k VNĐ</span>
+      </div>
+      <div class="calc-row">
+        <label>{{ 'widgets.food' | translate }}</label>
+        <input type="number" [(ngModel)]="food" min="0" step="50" />
+        <span>k VNĐ</span>
+      </div>
+      <div class="calc-row">
+        <label>{{ 'widgets.transport' | translate }}</label>
+        <input type="number" [(ngModel)]="transport" min="0" step="50" />
+        <span>k VNĐ</span>
+      </div>
+      <div class="calc-row">
+        <label>{{ 'widgets.activities' | translate }}</label>
+        <input type="number" [(ngModel)]="activities" min="0" step="50" />
+        <span>k VNĐ</span>
+      </div>
+      <div class="calc-row">
+        <label>{{ 'widgets.misc' | translate }}</label>
+        <input type="number" [(ngModel)]="misc" min="0" step="50" />
+        <span>k VNĐ</span>
+      </div>
+      <div class="calc-total">
+        <span>{{ 'widgets.totalEstimate' | translate }}</span>
+        <strong>{{ (totalBudget() / 1000).toFixed(0) }}k VNĐ</strong>
+      </div>
+      <p class="calc-note">≈ {{ (totalBudget() * 0.000040).toFixed(0) }} USD</p>
+    </div>
+  </div>
+
+  <!-- CURRENCY CONVERTER -->
+  <div class="tool-card">
+    <div class="tool-header">
+      <span class="tool-icon"><app-icon name="banknote" size="22" /></span>
+      <h2>{{ 'widgets.currencyTitle' | translate }}</h2>
+    </div>
+    <div class="tool-body">
+      <div class="curr-input">
+        <label>{{ 'widgets.amountVnd' | translate }}</label>
+        <input type="number" [(ngModel)]="vndAmount" min="0" step="100000" />
+      </div>
+      <div class="curr-select">
+        <label>{{ 'widgets.convertTo' | translate }}</label>
+        <div class="currency-grid">
+          @for (currency of ['USD', 'EUR', 'GBP', 'JPY', 'KRW', 'THB', 'SGD']; track currency) {
+            <button
+              class="curr-btn"
+              [class.active]="toCurrency() === currency"
+              (click)="toCurrency.set(currency)"
+            >{{ currency }}</button>
+          }
+        </div>
+      </div>
+      <div class="curr-result">
+        <div class="curr-from">{{ vndAmount().toLocaleString() }} VNĐ</div>
+        <div class="curr-arrow" aria-hidden="true"><app-icon name="arrow-right" size="18" /></div>
+        <div class="curr-to">
+          <strong>{{ converted() }} {{ toCurrency() }}</strong>
+        </div>
+      </div>
+      <p class="curr-rate">1 {{ toCurrency() }} ≈ {{ currencyRate().toLocaleString(undefined, {maximumFractionDigits: 0}) }} VNĐ</p>
+      <p class="curr-note">{{ 'widgets.currencyNote' | translate }}</p>
+    </div>
+  </div>
+
+  <!-- BEST TIME GUIDE -->
+  <div class="tool-card wide">
+    <div class="tool-header">
+      <span class="tool-icon"><app-icon name="sun" size="22" /></span>
+      <h2>{{ 'widgets.weatherTitle' | translate }}</h2>
+    </div>
+    <div class="tool-body">
+      <div class="city-tabs">
+        <button class="city-tab" [class.active]="selectedCity() === 'ha-noi'" (click)="selectedCity.set('ha-noi')">
+          {{ 'widgets.cityHanoi' | translate }}
+        </button>
+        <button class="city-tab" [class.active]="selectedCity() === 'ho-chi-minh'" (click)="selectedCity.set('ho-chi-minh')">
+          {{ 'widgets.cityHcmc' | translate }}
+        </button>
+      </div>
+      <div class="weather-grid">
+        @for (_ of [1,2,3,4,5,6,7,8,9,10,11,12]; track $index) {
+          <div class="weather-cell">
+            <div class="wc-month">{{ ('months.m' + ($index + 1)) | translate }}</div>
+            <div class="wc-temp"><app-icon name="thermometer" size="11" /> {{ weatherData[selectedCity()][$index].temp }}°C</div>
+            <div class="wc-rain-bar" [attr.aria-label]="weatherData[selectedCity()][$index].rain + ' mm'">
+              <div class="rain-fill" [style.height.%]="Math.min(100, weatherData[selectedCity()][$index].rain / 3.5)"></div>
+            </div>
+            <div class="wc-rain"><app-icon name="droplet" size="11" /> {{ weatherData[selectedCity()][$index].rain }}mm</div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- TRAVEL CHECKLIST -->
+  <div class="tool-card wide">
+    <div class="tool-header">
+      <span class="tool-icon"><app-icon name="clipboard-check" size="22" /></span>
+      <h2>{{ 'widgets.checklistTitle' | translate }}</h2>
+      <button class="tool-reset" type="button" (click)="resetChecklist()" aria-label="Reset checklist">
+        <app-icon name="refresh" size="14" />
+      </button>
+    </div>
+    <div class="tool-body checklist-body">
+      <div class="checklist-col">
+        <h4>{{ 'widgets.docsTitle' | translate }}</h4>
+        <ul>
+          @for (k of ['docs1','docs2','docs3','docs4']; track k) {
+            <li>
+              <label class="check-label">
+                <input type="checkbox" [checked]="!!checkedItems()[k]" (change)="toggleCheck(k)" />
+                <span class="check-box"><app-icon name="check" size="14" /></span>
+                <span class="check-text" [class.done]="checkedItems()[k]">{{ ('widgets.' + k) | translate }}</span>
+              </label>
+            </li>
+          }
+        </ul>
+      </div>
+      <div class="checklist-col">
+        <h4>{{ 'widgets.clothTitle' | translate }}</h4>
+        <ul>
+          @for (k of ['cloth1','cloth2','cloth3','cloth4']; track k) {
+            <li>
+              <label class="check-label">
+                <input type="checkbox" [checked]="!!checkedItems()[k]" (change)="toggleCheck(k)" />
+                <span class="check-box"><app-icon name="check" size="14" /></span>
+                <span class="check-text" [class.done]="checkedItems()[k]">{{ ('widgets.' + k) | translate }}</span>
+              </label>
+            </li>
+          }
+        </ul>
+      </div>
+      <div class="checklist-col">
+        <h4>{{ 'widgets.healthTitle' | translate }}</h4>
+        <ul>
+          @for (k of ['health1','health2','health3','health4']; track k) {
+            <li>
+              <label class="check-label">
+                <input type="checkbox" [checked]="!!checkedItems()[k]" (change)="toggleCheck(k)" />
+                <span class="check-box"><app-icon name="check" size="14" /></span>
+                <span class="check-text" [class.done]="checkedItems()[k]">{{ ('widgets.' + k) | translate }}</span>
+              </label>
+            </li>
+          }
+        </ul>
+      </div>
+      <div class="checklist-col">
+        <h4>{{ 'widgets.elecTitle' | translate }}</h4>
+        <ul>
+          @for (k of ['elec1','elec2','elec3','elec4']; track k) {
+            <li>
+              <label class="check-label">
+                <input type="checkbox" [checked]="!!checkedItems()[k]" (change)="toggleCheck(k)" />
+                <span class="check-box"><app-icon name="check" size="14" /></span>
+                <span class="check-text" [class.done]="checkedItems()[k]">{{ ('widgets.' + k) | translate }}</span>
+              </label>
+            </li>
+          }
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>

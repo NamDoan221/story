@@ -1,0 +1,260 @@
+.site-footer {
+  position: relative;
+  background:
+    radial-gradient(ellipse at top right, rgba(201, 162, 39, 0.1), transparent 60%),
+    var(--color-ink);
+  color: rgba(255, 255, 255, 0.78);
+  padding: 72px 24px 28px;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.footer-pattern {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.04;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'><circle cx='30' cy='30' r='1.2' fill='%23c9a227'/><circle cx='0' cy='0' r='0.8' fill='%23c9a227'/><circle cx='60' cy='0' r='0.8' fill='%23c9a227'/><circle cx='0' cy='60' r='0.8' fill='%23c9a227'/><circle cx='60' cy='60' r='0.8' fill='%23c9a227'/></svg>");
+  background-size: 60px 60px;
+}
+
+.footer-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  max-width: 1280px;
+  margin: 0 auto 44px;
+}
+
+/* Brand block */
+.footer-brand { max-width: 380px; }
+
+.brand-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  margin-bottom: 16px;
+}
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-accent), #e9b93a);
+  color: var(--color-ink);
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(201, 162, 39, 0.3);
+}
+.brand-text {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  letter-spacing: -0.01em;
+}
+
+.footer-brand p {
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.62);
+  margin: 0 0 22px;
+}
+
+/* Social links — pill buttons with brand colors on hover */
+.social-links {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.78);
+  text-decoration: none;
+  transition: background var(--duration), color var(--duration), border-color var(--duration), transform var(--duration);
+}
+.social-link:hover {
+  transform: translateY(-2px);
+  color: #fff;
+}
+.social-link[aria-label="Facebook"]:hover  { background: #1877F2; border-color: #1877F2; }
+.social-link[aria-label="Instagram"]:hover { background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); border-color: #dc2743; }
+.social-link[aria-label="YouTube"]:hover   { background: #FF0000; border-color: #FF0000; }
+.social-link[aria-label="TikTok"]:hover    { background: #000; border-color: #25F4EE; }
+
+/* Footer columns */
+.footer-col { position: relative; z-index: 1; }
+.footer-col h4 {
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--color-accent);
+  margin: 0 0 18px;
+}
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.footer-col ul a {
+  color: rgba(255, 255, 255, 0.68);
+  text-decoration: none;
+  font-size: 0.88rem;
+  transition: color var(--duration), padding-left var(--duration);
+  display: inline-block;
+}
+.footer-col ul a:hover {
+  color: var(--color-accent);
+  padding-left: 4px;
+}
+
+/* Issue archive — periodical past-issues strip above the bottom bar */
+.issue-archive {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto 36px;
+  padding: 28px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+.issue-archive-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+.ia-label {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--color-accent);
+}
+.ia-label em {
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.55);
+  font-weight: 400;
+}
+.ia-rule {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(201, 162, 39, 0.4), transparent);
+}
+
+.issue-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.issue-list li {
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+.issue-list li:last-child { border-right: none; }
+
+.issue-chip {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  text-decoration: none;
+  color: inherit;
+  transition: background var(--duration), color var(--duration);
+}
+.issue-chip:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+.issue-vol {
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+  font-weight: 700;
+}
+.issue-date {
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 400;
+  letter-spacing: -0.005em;
+}
+.issue-date .issue-en {
+  font-style: normal;
+  font-family: var(--font-display);
+  opacity: 0.55;
+  font-size: 0.84em;
+  margin: 0 4px;
+}
+.issue-chip:hover .issue-date { color: #fff; }
+
+@media (max-width: 640px) {
+  .issue-list { grid-template-columns: repeat(2, 1fr); }
+  .issue-list li:nth-child(2n) { border-right: none; }
+}
+
+/* Bottom bar */
+.footer-bottom {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-top: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.footer-bottom p {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.48);
+  margin: 0;
+}
+
+.footer-links {
+  display: flex;
+  gap: 22px;
+}
+.footer-links a {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.48);
+  text-decoration: none;
+  transition: color var(--duration);
+}
+.footer-links a:hover { color: var(--color-accent); }
+
+@media (max-width: 900px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+  .footer-brand { grid-column: 1 / -1; max-width: none; }
+}
+
+@media (max-width: 560px) {
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .site-footer { padding: 56px 20px 24px; }
+}

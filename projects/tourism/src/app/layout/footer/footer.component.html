@@ -1,0 +1,89 @@
+<footer class="site-footer">
+  <div class="footer-pattern" aria-hidden="true"></div>
+
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a class="brand-row" routerLink="/" aria-label="Khám Phá Việt Nam">
+        <span class="brand-mark" aria-hidden="true">
+          <app-icon name="lotus" size="22" />
+        </span>
+        <span class="brand-text">{{ 'brand.full' | translate }}</span>
+      </a>
+      <p>{{ 'footer.tagline' | translate }}</p>
+      <div class="social-links">
+        <a href="#" class="social-link" aria-label="Facebook">
+          <app-icon name="facebook" size="18" />
+        </a>
+        <a href="#" class="social-link" aria-label="Instagram">
+          <app-icon name="instagram" size="18" />
+        </a>
+        <a href="#" class="social-link" aria-label="YouTube">
+          <app-icon name="youtube" size="18" />
+        </a>
+        <a href="#" class="social-link" aria-label="TikTok">
+          <app-icon name="tiktok" size="18" />
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-col">
+      <h4>{{ 'footer.topDest' | translate }}</h4>
+      <ul>
+        <li><a routerLink="/destinations/ha-long-bay">{{ 'footer.halong' | translate }}</a></li>
+        <li><a routerLink="/destinations/hoi-an">{{ 'footer.hoian' | translate }}</a></li>
+        <li><a routerLink="/destinations/sapa">{{ 'footer.sapa' | translate }}</a></li>
+        <li><a routerLink="/destinations/phu-quoc">{{ 'footer.phuquoc' | translate }}</a></li>
+        <li><a routerLink="/destinations/da-nang">{{ 'footer.danang' | translate }}</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>{{ 'footer.explore' | translate }}</h4>
+      <ul>
+        <li><a routerLink="/interactive/map">{{ 'footer.interactiveMap' | translate }}</a></li>
+        <li><a routerLink="/interactive/quiz">{{ 'footer.quiz' | translate }}</a></li>
+        <li><a routerLink="/interactive/planner">{{ 'footer.tripPlanner' | translate }}</a></li>
+        <li><a routerLink="/interactive/widgets">{{ 'footer.tools' | translate }}</a></li>
+        <li><a routerLink="/community">{{ 'footer.community' | translate }}</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>{{ 'footer.latest' | translate }}</h4>
+      <ul>
+        <li><a routerLink="/blog">{{ 'footer.allArticles' | translate }}</a></li>
+        <li><a routerLink="/blog" [queryParams]="{category: 'food'}">{{ 'category.food' | translate }}</a></li>
+        <li><a routerLink="/blog" [queryParams]="{category: 'itinerary'}">{{ 'category.itinerary' | translate }}</a></li>
+        <li><a routerLink="/blog" [queryParams]="{category: 'tips'}">{{ 'category.tips' | translate }}</a></li>
+        <li><a routerLink="/blog" [queryParams]="{category: 'culture'}">{{ 'category.culture' | translate }}</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Past issues archive — decorative magazine-style strip -->
+  <div class="issue-archive" aria-label="Past issues">
+    <div class="issue-archive-head">
+      <span class="ia-label">Số trước <em class="italic-display">Past issues</em></span>
+      <span class="ia-rule"></span>
+    </div>
+    <ol class="issue-list">
+      @for (iss of pastIssues; track $index) {
+        <li>
+          <a href="#" class="issue-chip" [attr.aria-label]="'Issue ' + iss.no + ' ' + iss.year">
+            <span class="issue-vol numeric">Vol. {{ iss.vol }} · No. {{ iss.no }}</span>
+            <span class="issue-date italic-display">{{ iss.seasonVi }} <span class="issue-en">{{ iss.seasonEn }}</span> {{ iss.year }}</span>
+          </a>
+        </li>
+      }
+    </ol>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© {{ year }} {{ 'footer.copyright' | translate }}</p>
+    <div class="footer-links">
+      <a href="#">{{ 'footer.privacy' | translate }}</a>
+      <a href="#">{{ 'footer.terms' | translate }}</a>
+      <a href="#">{{ 'footer.contact' | translate }}</a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,303 @@
+@if (dest(); as d) {
+  <!-- HERO with Ken Burns subtle zoom -->
+  <div class="detail-hero">
+    <div class="detail-hero-bg" [style.background-image]="'url(' + d.images[activeImg()] + ')'"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-grain" aria-hidden="true"></div>
+    <div class="hero-stamp">
+      <app-stamp-seal
+        tone="light"
+        [label]="d.name.vi"
+        [sublabel]="d.name.en"
+        [code]="'VN-' + d.region.substring(0,3).toUpperCase()"
+        arcText="VIETNAM ENTRY"
+      />
+    </div>
+    <div class="hero-info">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a routerLink="/">{{ 'common.home' | translate }}</a>
+        <span class="bc-sep" aria-hidden="true">/</span>
+        <a routerLink="/destinations">{{ 'nav.destinations' | translate }}</a>
+        <span class="bc-sep" aria-hidden="true">/</span>
+        <span class="current">{{ d.name | localize }}</span>
+      </nav>
+      <app-bilingual-heading
+        level="h1"
+        tone="dark"
+        [text]="d.name"
+      />
+      <div class="hero-badges">
+        <span class="badge-region">{{ regionLabelKey(d.region) | translate }}</span>
+        @for (t of d.type; track t) {
+          <span class="badge-type">{{ typeLabelKey(t) | translate }}</span>
+        }
+      </div>
+      <div class="hero-meta">
+        <span class="meta-item">
+          <app-icon name="star-filled" size="14" />
+          {{ d.rating }} <em>({{ d.reviewCount.toLocaleString() }} {{ 'destinations.reviewsParen' | translate }})</em>
+        </span>
+        <span class="meta-item"><app-icon name="map-pin" size="14" /> {{ d.province }}</span>
+        <span class="meta-item"><app-icon name="clock" size="14" /> {{ d.travelTime | localize }}</span>
+      </div>
+    </div>
+    <div class="thumb-row">
+      @for (img of d.images; track $index) {
+        <button class="thumb" [class.active]="activeImg() === $index" (click)="activeImg.set($index)"
+                [attr.aria-label]="'Image ' + ($index + 1)" [attr.aria-pressed]="activeImg() === $index">
+          <img [src]="img" [alt]="d.name | localize" loading="lazy" />
+        </button>
+      }
+    </div>
+  </div>
+
+  <div class="container detail-layout">
+    <!-- MAIN CONTENT -->
+    <main class="main-col">
+      <!-- EXCERPT -->
+      <div class="excerpt-box">
+        <p>{{ d.excerpt | localize }}</p>
+      </div>
+
+      <!-- DESCRIPTION -->
+      <section class="content-section">
+        <h2>{{ 'common.intro' | translate }}</h2>
+        <div class="prose" [innerHTML]="localizedHtml(d.description)"></div>
+      </section>
+
+      <!-- HIGHLIGHTS -->
+      <section class="content-section">
+        <h2>{{ 'common.highlights' | translate }}</h2>
+        <ul class="highlights-list">
+          @for (h of d.highlights; track $index) {
+            <li>
+              <span class="hl-icon" aria-hidden="true"><app-icon name="sparkles" size="16" /></span>
+              <span>{{ h | localize }}</span>
+            </li>
+          }
+        </ul>
+      </section>
+
+      <!-- AD: Rectangle -->
+      <app-ad-banner size="rectangle" [label]="'ad.rectangleKlook' | translate" />
+
+      <!-- BEST TIME -->
+      <section class="content-section">
+        <h2>{{ 'common.bestMonths' | translate }}</h2>
+        <div class="months-grid">
+          @for (_ of [1,2,3,4,5,6,7,8,9,10,11,12]; track $index) {
+            <div class="month-cell" [class.best]="isBestMonth($index, d)">
+              <span>{{ monthKey($index) | translate }}</span>
+            </div>
+          }
+        </div>
+        <p class="month-note">{{ 'common.bestMonthsLegend' | translate }}</p>
+      </section>
+
+      <section class="content-section trust-report-section">
+        <h2>Dữ liệu & độ tin cậy</h2>
+        <div class="trust-box">
+          <div class="trust-score">
+            <strong>{{ trust(d).score }}%</strong>
+            <span>độ tin cậy tham khảo</span>
+          </div>
+          <p>{{ trust(d).note | localize }}</p>
+          <small>
+            Cập nhật: {{ trust(d).lastUpdated }} · Nguồn: {{ trust(d).source.label | localize }}
+            @if (reportCount(d) > 0) {
+              · {{ reportCount(d) }} báo cáo đang chờ duyệt
+            }
+          </small>
+        </div>
+
+        <form class="report-form" (ngSubmit)="submitReport(d)">
+          <h3>
+            <app-icon name="alert" size="16" />
+            Báo thông tin sai
+          </h3>
+          <div class="report-grid">
+            <select [ngModel]="reportField()" (ngModelChange)="reportField.set($event)" name="field">
+              <option value="price">Giá / chi phí</option>
+              <option value="openingHours">Giờ mở cửa</option>
+              <option value="closed">Đang đóng cửa</option>
+              <option value="crowd">Quá đông / không đáng đi</option>
+              <option value="tip">Mẹo thực tế</option>
+              <option value="other">Khác</option>
+            </select>
+            <input
+              type="text"
+              name="contact"
+              placeholder="Email/Zalo nếu muốn nhận phản hồi"
+              [ngModel]="reportContact()"
+              (ngModelChange)="reportContact.set($event)"
+            />
+          </div>
+          <textarea
+            name="message"
+            rows="3"
+            placeholder="Ví dụ: giá vé đã tăng lên 150k từ tháng này..."
+            [ngModel]="reportMessage()"
+            (ngModelChange)="reportMessage.set($event)"
+          ></textarea>
+          <button type="submit">Gửi báo cáo</button>
+          @if (reportSaved()) {
+            <p class="report-success">
+              <app-icon name="check" size="14" />
+              Đã ghi nhận, thông tin sẽ ở trạng thái chờ duyệt.
+            </p>
+          }
+        </form>
+      </section>
+
+      <!-- TAGS -->
+      <section class="content-section">
+        <h2>{{ 'common.tags' | translate }}</h2>
+        <div class="tags">
+          @for (tag of d.tags; track tag) {
+            <span class="tag">{{ tag }}</span>
+          }
+        </div>
+      </section>
+    </main>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <!-- QUICK INFO -->
+      <div class="info-card">
+        <h3>{{ 'destinations.quickInfo' | translate }}</h3>
+        <div class="info-row">
+          <span class="info-icon"><app-icon name="wallet" size="18" /></span>
+          <div>
+            <strong>{{ 'destinations.estBudget' | translate }}</strong>
+            <p>{{ (d.budget.min / 1000).toFixed(0) }}k – {{ (d.budget.max / 1000).toFixed(0) }}k VNĐ/{{ 'common.person' | translate }}</p>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon"><app-icon name="clock" size="18" /></span>
+          <div>
+            <strong>{{ 'common.gettingThere' | translate }}</strong>
+            <p>{{ d.travelTime | localize }}</p>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon"><app-icon name="map-pin" size="18" /></span>
+          <div>
+            <strong>{{ 'common.location' | translate }}</strong>
+            <p>{{ d.province }}, {{ regionLabelKey(d.region) | translate }}</p>
+          </div>
+        </div>
+        <div class="info-row">
+          <span class="info-icon"><app-icon name="star-filled" size="18" /></span>
+          <div>
+            <strong>{{ 'common.rating' | translate }}</strong>
+            <p>{{ d.rating }}/5 ({{ d.reviewCount.toLocaleString() }} {{ 'common.reviewCount' | translate }})</p>
+          </div>
+        </div>
+      </div>
+
+      @if (services(d).length > 0) {
+        <div class="vendor-card">
+          <h3>Dịch vụ có thể đặt</h3>
+          @for (service of services(d); track service.id) {
+            <div class="vendor-item">
+              <div>
+                <strong>{{ service.title | localize }}</strong>
+                <p>{{ service.description | localize }}</p>
+                <small>
+                  {{ service.provider }} · từ {{ (service.priceFrom / 1000).toFixed(0) }}k · tin cậy {{ service.trust.score }}%
+                  @if (service.sponsored) { · Được tài trợ }
+                </small>
+              </div>
+              <button (click)="requestLead(service, d)">Yêu cầu báo giá</button>
+            </div>
+          }
+        </div>
+      }
+
+      <!-- BOOK NOW -->
+      <div class="book-card">
+        <h3>{{ 'common.bookNow' | translate }}</h3>
+        <a href="https://www.agoda.com/?cid=1844104" target="_blank" rel="nofollow noopener" class="book-btn agoda">
+          <span class="book-logo" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="22" cy="22" r="22" fill="#5392F9"/>
+              <text x="22" y="29" text-anchor="middle" font-family="'Be Vietnam Pro', sans-serif" font-size="20" font-weight="700" fill="#fff">a.</text>
+            </svg>
+          </span>
+          {{ 'common.findHotelsAgoda' | translate }}
+        </a>
+        <a href="https://www.booking.com/?aid=2311236" target="_blank" rel="nofollow noopener" class="book-btn booking">
+          <span class="book-logo" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="22" cy="22" r="22" fill="#003580"/>
+              <text x="22" y="29" text-anchor="middle" font-family="'Be Vietnam Pro', sans-serif" font-size="20" font-weight="800" fill="#feba02">B.</text>
+            </svg>
+          </span>
+          {{ 'destinations.bookRoomBooking' | translate }}
+        </a>
+        <a href="https://www.klook.com/vi/?aid=..." target="_blank" rel="nofollow noopener" class="book-btn klook">
+          <span class="book-logo" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="22" cy="22" r="22" fill="#FF5722"/>
+              <text x="22" y="29" text-anchor="middle" font-family="'Be Vietnam Pro', sans-serif" font-size="20" font-weight="700" fill="#fff">K</text>
+            </svg>
+          </span>
+          {{ 'common.toursKlook' | translate }}
+        </a>
+      </div>
+
+      <!-- AD: Rectangle sidebar -->
+      <app-ad-banner size="rectangle" [label]="'ad.rectangleInsurance' | translate" />
+
+      <!-- PLANNER CTA -->
+      <div class="planner-card">
+        <div class="planner-icon" aria-hidden="true">
+          <app-icon name="calendar" size="28" />
+        </div>
+        <h4>{{ 'common.addPlanner' | translate }}</h4>
+        <p>{{ 'common.addPlannerHint' | translate }}</p>
+        <a routerLink="/interactive/planner" [queryParams]="{ seed: d.slug, days: 3 }" class="planner-btn">
+          {{ 'common.openPlanner' | translate }}
+          <app-icon name="arrow-right" size="14" />
+        </a>
+      </div>
+    </aside>
+  </div>
+
+  <!-- SIMILAR DESTINATIONS -->
+  @if (similar().length > 0) {
+    <section class="similar-section">
+      <div class="container">
+        <h2>{{ 'common.similar' | translate }}</h2>
+        <div class="similar-grid">
+          @for (s of similar(); track s.id) {
+            <a class="sim-card" [routerLink]="['/destinations', s.slug]">
+              <div class="sim-img" [style.background-image]="'url(' + s.coverImage + ')'">
+                <div class="sim-rating">
+                  <app-icon name="star-filled" size="12" />
+                  {{ s.rating }}
+                </div>
+              </div>
+              <div class="sim-info">
+                <h4>{{ s.name | localize }}</h4>
+                <span class="meta-item"><app-icon name="map-pin" size="12" /> {{ s.province }}</span>
+              </div>
+            </a>
+          }
+        </div>
+      </div>
+    </section>
+  }
+
+  <app-newsletter />
+
+} @else {
+  <div class="not-found">
+    <app-icon name="map" size="56" />
+    <h2>{{ 'destinations.detailNotFound' | translate }}</h2>
+    <a routerLink="/destinations">
+      <app-icon name="arrow-left" size="14" />
+      {{ 'common.back' | translate }}
+    </a>
+  </div>
+}

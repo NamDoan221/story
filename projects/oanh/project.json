@@ -1,0 +1,57 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "oanh",
+  "projectType": "application",
+  "generators": {},
+  "sourceRoot": "projects/oanh/src",
+  "prefix": "app",
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:application",
+      "options": {
+        "outputPath": "dist/oanh",
+        "index": "projects/oanh/src/index.html",
+        "polyfills": [],
+        "tsConfig": "projects/oanh/tsconfig.app.json",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "projects/oanh/src/assets",
+            "output": "/assets"
+          }
+        ],
+        "styles": [
+          "projects/oanh/src/styles.css"
+        ],
+        "scripts": [],
+        "browser": "projects/oanh/src/main.ts"
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            { "type": "initial", "maximumWarning": "2mb", "maximumError": "5mb" },
+            { "type": "anyComponentStyle", "maximumWarning": "6kb", "maximumError": "12kb" }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "namedChunks": true
+        }
+      },
+      "defaultConfiguration": "production",
+      "outputs": ["{options.outputPath}"]
+    },
+    "serve": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "configurations": {
+        "production": { "buildTarget": "oanh:build:production" },
+        "development": { "buildTarget": "oanh:build:development" }
+      },
+      "defaultConfiguration": "development",
+      "options": { "port": 4205 }
+    }
+  }
+}

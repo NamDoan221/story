@@ -1,0 +1,176 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   Kim Oanh — design tokens.
+   Wedding's "Paper Petal" palette (cream + rose + burgundy + gold + leaf)
+   reused intentionally so the two projects feel like siblings, but the
+   content here is a personal journey, not an invitation.
+   ════════════════════════════════════════════════════════════════════════════ */
+:root {
+  /* Surfaces — warm cream paper with deeper aged variants for section bands */
+  --cream:        #FBF6F0;
+  --cream-deep:   #F4ECE0;
+  --cream-soft:   #FAF1E8;
+  --cream-edge:   #E8DCCE;   /* paper-card border tone */
+
+  /* Pink family — soft → deep */
+  --blush-pale:   #FBE4E8;
+  --blush:        #F4C9D0;
+  --rose:         #D88A98;
+  --rose-deep:    #B85F77;
+  --burgundy:     #6B2A3B;   /* deepest, used for headlines / script names */
+
+  /* Text inks */
+  --ink:          #3B2A2E;   /* primary body */
+  --ink-soft:     #6B5A5E;   /* secondary */
+  --ink-faint:    #9B8C8F;   /* muted captions */
+
+  /* Accents */
+  --gold:         #C9A876;
+  --gold-deep:    #A88A56;
+  --leaf:         #93A689;   /* eucalyptus accent, used sparingly */
+
+  /* Type */
+  --font-script:  'Great Vibes', cursive;
+  --font-display: 'Cormorant Infant', Georgia, serif;
+  --font-body:    'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-hand:    'Caveat', cursive;
+
+  /* Radius */
+  --radius-sm:   4px;
+  --radius:      10px;
+  --radius-lg:   18px;
+  --radius-pill: 9999px;
+
+  /* Shadow */
+  --shadow-sm: 0 2px 8px  rgba(107, 42, 59, 0.06);
+  --shadow:    0 8px 24px rgba(107, 42, 59, 0.10);
+  --shadow-lg: 0 18px 48px rgba(107, 42, 59, 0.16);
+
+  /* Motion */
+  --ease-out:   cubic-bezier(0.16, 1, 0.3, 1);
+  --duration:   320ms;
+  --duration-slow: 600ms;
+
+  /* Z layers */
+  --z-base:    1;
+  --z-sticky:  20;
+  --z-fixed:   30;
+  --z-modal:   50;
+}
+
+/* ── Reset & base ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--ink);
+  background: var(--cream);
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: 'kern' 1, 'liga' 1;
+  font-weight: 300;
+  position: relative;
+  min-height: 100vh;
+  background-image:
+    radial-gradient(ellipse at top, rgba(244, 201, 208, 0.18), transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(201, 168, 118, 0.1), transparent 60%);
+  background-attachment: fixed;
+}
+
+/* Aged-paper grain overlay — subtle SVG noise, fixed, sits behind content */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.028;
+  mix-blend-mode: multiply;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch' seed='9'/><feColorMatrix values='0 0 0 0 0.42 0 0 0 0 0.16 0 0 0 0 0.23 0 0 0 0.9 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+  background-size: 220px 220px;
+}
+app-root { position: relative; z-index: 1; display: block; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  color: var(--burgundy);
+  letter-spacing: -0.005em;
+  font-weight: 500;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; }
+button { font-family: inherit; cursor: pointer; }
+input, select, textarea { font-family: inherit; font-size: inherit; }
+
+:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── Utility classes used across sections ────────────────────────────────── */
+.script-display {
+  font-family: var(--font-script);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--burgundy);
+}
+
+.italic-display {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.handwritten {
+  font-family: var(--font-hand);
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.74rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--rose-deep);
+  font-weight: 500;
+}
+
+.numeric {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1, 'lnum' 1;
+  letter-spacing: -0.005em;
+}
+
+/* ── Reduced motion ───────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── Scrollbar — slim, fade in on hover, rose thumb ──────────────────────── */
+::-webkit-scrollbar { width: 8px; background: transparent; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+  transition: background-color var(--duration);
+}
+html:hover::-webkit-scrollbar-thumb { background-color: rgba(184, 95, 119, 0.4); }
+::-webkit-scrollbar-thumb:hover { background-color: var(--rose); }
+html { scrollbar-width: thin; scrollbar-color: transparent transparent; transition: scrollbar-color var(--duration); }
+html:hover { scrollbar-color: rgba(184, 95, 119, 0.5) transparent; }

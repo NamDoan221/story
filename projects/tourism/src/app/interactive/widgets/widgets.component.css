@@ -1,0 +1,364 @@
+.container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  padding: 40px 24px 64px;
+}
+
+.tool-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--duration) var(--ease-out);
+}
+.tool-card:hover { box-shadow: var(--shadow); }
+.tool-card.wide { grid-column: span 2; }
+
+.tool-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--color-border);
+  background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-surface-2) 100%);
+}
+
+.tool-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius);
+  background: rgba(26, 122, 74, 0.12);
+  color: var(--color-primary);
+  flex-shrink: 0;
+}
+
+.tool-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  color: var(--color-ink);
+  margin: 0;
+  flex: 1;
+}
+
+.tool-reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  cursor: pointer;
+  transition: background var(--duration), color var(--duration), border-color var(--duration);
+}
+.tool-reset:hover {
+  background: var(--color-bg);
+  color: var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+.tool-body { padding: 22px; }
+
+/* Budget calculator */
+.calc-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.calc-row label {
+  flex: 1;
+  font-size: 0.86rem;
+  color: var(--color-text-soft);
+}
+.calc-row input {
+  width: 100px;
+  padding: 8px 12px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  text-align: right;
+  outline: none;
+  transition: border-color var(--duration);
+}
+.calc-row input:focus { border-color: var(--color-primary); }
+.calc-row span {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  width: 56px;
+}
+
+.calc-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 18px;
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-700) 100%);
+  color: #fff;
+  border-radius: var(--radius);
+  margin-top: 16px;
+}
+.calc-total span { font-size: 0.88rem; opacity: 0.9; }
+.calc-total strong {
+  font-size: 1.3rem;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+}
+
+.calc-note {
+  font-size: 0.78rem;
+  color: var(--color-text-muted);
+  margin: 8px 0 0;
+  text-align: right;
+}
+
+/* Currency converter */
+.curr-input { margin-bottom: 16px; }
+.curr-input label,
+.curr-select label {
+  font-size: 0.85rem;
+  color: var(--color-text-soft);
+  margin-bottom: 6px;
+  display: block;
+}
+.curr-input input {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 1rem;
+  outline: none;
+  transition: border-color var(--duration);
+}
+.curr-input input:focus { border-color: var(--color-primary); }
+
+.currency-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.curr-btn {
+  padding: 7px 16px;
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-text-soft);
+  cursor: pointer;
+  transition: background var(--duration), color var(--duration), border-color var(--duration);
+}
+.curr-btn:hover { background: var(--color-bg); border-color: var(--color-primary); }
+.curr-btn.active {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+.curr-result {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, rgba(26, 122, 74, 0.08) 0%, rgba(201, 162, 39, 0.08) 100%);
+  border: 1px solid var(--color-border);
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  margin: 20px 0 8px;
+}
+.curr-from {
+  font-size: 0.9rem;
+  color: var(--color-text-soft);
+  font-variant-numeric: tabular-nums;
+}
+.curr-arrow {
+  color: var(--color-primary);
+  display: inline-flex;
+}
+.curr-to strong {
+  font-size: 1.4rem;
+  color: var(--color-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.curr-rate {
+  font-size: 0.82rem;
+  color: var(--color-text-soft);
+  margin: 0 0 6px;
+  text-align: center;
+}
+.curr-note {
+  font-size: 0.74rem;
+  color: var(--color-text-faint);
+  text-align: center;
+  margin: 0;
+}
+
+/* Weather grid */
+.city-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.city-tab {
+  padding: 8px 18px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-bg);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-text-soft);
+  cursor: pointer;
+  transition: all var(--duration);
+}
+.city-tab:hover { background: var(--color-surface); }
+.city-tab.active {
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+
+.weather-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 8px;
+}
+.weather-cell {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.wc-month {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.wc-temp {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.72rem;
+  color: var(--color-ink);
+  margin-bottom: 6px;
+  font-variant-numeric: tabular-nums;
+}
+.wc-temp app-icon { color: #f97316; }
+
+.wc-rain-bar {
+  width: 100%;
+  height: 64px;
+  background: var(--color-surface);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 6px;
+}
+.rain-fill {
+  width: 100%;
+  background: linear-gradient(0deg, var(--color-primary), #67b99a);
+  border-radius: var(--radius-sm);
+  transition: height var(--duration-slow) var(--ease-out);
+}
+.wc-rain {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 0.66rem;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+.wc-rain app-icon { color: #3b82f6; }
+
+/* Interactive checklist */
+.checklist-body {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.checklist-col h4 {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--color-ink);
+  margin: 0 0 14px;
+  letter-spacing: 0.02em;
+}
+.checklist-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.checklist-col li { font-size: 0.85rem; }
+
+.check-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  padding: 4px 0;
+}
+.check-label input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
+.check-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border: 1.5px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: transparent;
+  background: var(--color-bg);
+  flex-shrink: 0;
+  transition: background var(--duration), border-color var(--duration), color var(--duration);
+}
+.check-label input:focus-visible + .check-box {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 2px;
+}
+.check-label input:checked + .check-box {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+.check-text {
+  font-size: 0.85rem;
+  color: var(--color-text-soft);
+  transition: color var(--duration);
+}
+.check-text.done {
+  color: var(--color-text-faint);
+  text-decoration: line-through;
+}
+
+@media (max-width: 1024px) {
+  .tool-card.wide { grid-column: span 1; }
+  .tools-grid { grid-template-columns: 1fr; }
+  .weather-grid { grid-template-columns: repeat(6, 1fr); }
+  .checklist-body { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  .weather-grid { grid-template-columns: repeat(4, 1fr); }
+  .checklist-body { grid-template-columns: 1fr; }
+}

@@ -1,0 +1,187 @@
+@if (article(); as a) {
+  <div class="read-progress" [style.transform]="'scaleX(' + readProgress() + ')'" aria-hidden="true"></div>
+
+  <div class="article-hero">
+    <div class="article-hero-bg" [style.background-image]="'url(' + a.coverImage + ')'"></div>
+    <div class="hero-overlay" aria-hidden="true"></div>
+    <div class="hero-grain" aria-hidden="true"></div>
+    <div class="article-hero-stamp">
+      <app-stamp-seal
+        tone="light"
+        [label]="'Article'"
+        [sublabel]="'No. ' + articleNo(a)"
+        [code]="(categoryKey(a.category) | translate).toUpperCase()"
+        arcText="KHAM PHA QUARTERLY"
+      />
+    </div>
+    <div class="hero-inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a routerLink="/">{{ 'common.home' | translate }}</a>
+        <span class="bc-sep" aria-hidden="true">/</span>
+        <a routerLink="/blog">{{ 'nav.blog' | translate }}</a>
+        <span class="bc-sep" aria-hidden="true">/</span>
+        <span class="current">{{ a.title | localize }}</span>
+      </nav>
+
+      <!-- Editorial article masthead — like a magazine column header -->
+      <div class="article-masthead">
+        <span class="article-no numeric">Article No. {{ articleNo(a) }}</span>
+        <span class="article-masthead-sep" aria-hidden="true">·</span>
+        <span class="article-cat-inline">{{ categoryKey(a.category) | translate }}</span>
+      </div>
+
+      <!-- Bilingual title — VI large + EN whispered -->
+      <app-bilingual-heading
+        level="h1"
+        tone="dark"
+        [text]="a.title"
+      />
+
+      <div class="article-meta">
+        <span class="meta-item"><app-icon name="user" size="14" /> {{ a.author }}</span>
+        <span class="meta-item"><app-icon name="calendar" size="14" /> {{ a.publishedAt }}</span>
+        <span class="meta-item"><app-icon name="clock" size="14" /> {{ a.readTime }} {{ 'common.minRead' | translate }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="article-layout container">
+    <article class="article-body">
+      <div class="excerpt">{{ a.excerpt | localize }}</div>
+
+      <!-- Marginalia — periodical-style colophon floating beside the article body -->
+      <aside class="marginalia" aria-label="Article colophon">
+        <span class="marg-label">Bản ghi <em class="italic-display">Colophon</em></span>
+        <dl class="marg-list">
+          <div class="marg-row">
+            <dt>Số / Issue</dt>
+            <dd>No. <span class="numeric">{{ articleNo(a) }}</span></dd>
+          </div>
+          <div class="marg-row">
+            <dt>Chuyên mục</dt>
+            <dd>{{ categoryKey(a.category) | translate }}</dd>
+          </div>
+          <div class="marg-row">
+            <dt>Tác giả</dt>
+            <dd>{{ a.author }}</dd>
+          </div>
+          <div class="marg-row">
+            <dt>Ấn hành</dt>
+            <dd class="numeric">{{ a.publishedAt }}</dd>
+          </div>
+          <div class="marg-row">
+            <dt>Thời gian đọc</dt>
+            <dd><span class="numeric">{{ a.readTime }}</span> {{ 'common.minRead' | translate }}</dd>
+          </div>
+        </dl>
+        <span class="marg-rule"></span>
+        <span class="marg-foot italic-display">— Khám Phá Quarterly · {{ a.publishedAt.slice(0,4) }}</span>
+      </aside>
+
+      <!-- Share row -->
+      <div class="share-row" role="group" aria-label="Share article">
+        <span class="share-label">Chia sẻ:</span>
+        <button type="button" class="share-btn share-fb" (click)="share('facebook')" aria-label="Facebook">
+          <app-icon name="facebook" size="16" />
+        </button>
+        <button type="button" class="share-btn share-tw" (click)="share('twitter')" aria-label="X / Twitter">
+          <app-icon name="share2" size="16" />
+        </button>
+        <button type="button" class="share-btn share-copy" (click)="copyLink()"
+                [class.copied]="copyState() === 'copied'" aria-label="Copy link">
+          @if (copyState() === 'copied') {
+            <app-icon name="check" size="16" />
+            <span>Đã sao chép</span>
+          } @else {
+            <app-icon name="file-text" size="16" />
+            <span>Sao chép link</span>
+          }
+        </button>
+      </div>
+
+      <div #prose class="prose has-dropcap" [innerHTML]="safeHtml(a.content)"></div>
+
+      <app-section-ornament variant="fleuron" tone="subtle" />
+
+      <app-ad-banner size="leaderboard" />
+
+      <div class="tags">
+        @for (tag of a.tags; track tag) {
+          <span class="tag">{{ tag }}</span>
+        }
+      </div>
+    </article>
+
+    <aside class="article-sidebar">
+      <!-- Table of contents (auto-generated from h2/h3) -->
+      @if (toc().length > 0) {
+        <nav class="sidebar-card toc-card" aria-label="Mục lục">
+          <h3>
+            <span class="toc-eyebrow numeric">§</span>
+            Mục lục <em class="italic-display toc-en">Contents</em>
+          </h3>
+          <ol class="toc-list">
+            @for (item of toc(); track item.id) {
+              <li [class.toc-h3]="item.level === 3" [class.toc-active]="activeToc() === item.id">
+                <a [href]="'#' + item.id" (click)="scrollToHeading(item.id, $event)">
+                  <span class="toc-bullet" aria-hidden="true"></span>
+                  <span class="toc-text">{{ item.text }}</span>
+                </a>
+              </li>
+            }
+          </ol>
+        </nav>
+      }
+
+      <!-- Author card -->
+      <div class="sidebar-card author-card">
+        <div class="author-avatar" aria-hidden="true">
+          <app-icon name="user" size="24" />
+        </div>
+        <div>
+          <strong>{{ a.author }}</strong>
+          <span>Tác giả</span>
+        </div>
+      </div>
+
+      <div class="sidebar-card">
+        <h3>{{ 'article.relatedArticles' | translate }}</h3>
+        @for (r of related(); track r.id) {
+          <a class="related-item" [routerLink]="['/blog', r.slug]">
+            <div class="rel-img" [style.background-image]="'url(' + r.coverImage + ')'"></div>
+            <div>
+              <p>{{ r.title | localize }}</p>
+              <span class="meta-item"><app-icon name="clock" size="12" /> {{ r.readTime }} {{ 'common.min' | translate }}</span>
+            </div>
+          </a>
+        }
+      </div>
+
+      @if (a.relatedDestinations.length) {
+        <div class="sidebar-card">
+          <h3>{{ 'article.relatedDest' | translate }}</h3>
+          @for (slug of a.relatedDestinations; track slug) {
+            <a [routerLink]="['/destinations', slug]" class="dest-link">
+              <app-icon name="map-pin" size="14" />
+              <span>{{ slug.replace(/-/g, ' ') | titlecase }}</span>
+              <app-icon name="arrow-right" size="14" />
+            </a>
+          }
+        </div>
+      }
+
+      <app-ad-banner size="rectangle" />
+    </aside>
+  </div>
+
+  <app-newsletter />
+} @else {
+  <div class="not-found">
+    <app-icon name="inbox" size="56" />
+    <h2>{{ 'article.notFound' | translate }}</h2>
+    <a routerLink="/blog">
+      <app-icon name="arrow-left" size="14" />
+      {{ 'article.backBlog' | translate }}
+    </a>
+  </div>
+}

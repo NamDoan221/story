@@ -1,0 +1,69 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "tourism",
+  "projectType": "application",
+  "generators": {},
+  "sourceRoot": "projects/tourism/src",
+  "prefix": "app",
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:application",
+      "options": {
+        "outputPath": "dist/tourism",
+        "index": "projects/tourism/src/index.html",
+        "polyfills": [],
+        "tsConfig": "projects/tourism/tsconfig.app.json",
+        "assets": [
+          "projects/tourism/src/favicon.ico",
+          {
+            "glob": "**/*",
+            "input": "projects/tourism/src/assets",
+            "output": "/assets"
+          },
+          { "glob": "robots.txt", "input": "projects/tourism/src", "output": "/" },
+          { "glob": "sitemap.xml", "input": "projects/tourism/src", "output": "/" }
+        ],
+        "styles": [
+          "projects/tourism/src/styles.css"
+        ],
+        "scripts": [],
+        "browser": "projects/tourism/src/main.ts"
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            { "type": "initial", "maximumWarning": "2mb", "maximumError": "5mb" },
+            { "type": "anyComponentStyle", "maximumWarning": "4kb", "maximumError": "8kb" }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "namedChunks": true
+        }
+      },
+      "defaultConfiguration": "production",
+      "outputs": ["{options.outputPath}"]
+    },
+    "serve": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "configurations": {
+        "production": { "buildTarget": "tourism:build:production" },
+        "development": { "buildTarget": "tourism:build:development" }
+      },
+      "defaultConfiguration": "development",
+      "options": { "port": 4202 }
+    },
+    "test": {
+      "executor": "@angular-devkit/build-angular:karma",
+      "options": {
+        "polyfills": ["zone.js", "zone.js/testing"],
+        "tsConfig": "projects/tourism/tsconfig.spec.json",
+        "styles": ["projects/tourism/src/styles.css"],
+        "scripts": []
+      }
+    }
+  }
+}

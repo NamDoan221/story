@@ -1,0 +1,35 @@
+<section class="newsletter-section">
+  <div class="nl-pattern" aria-hidden="true"></div>
+  <div class="newsletter-inner">
+    <div class="nl-icon" aria-hidden="true">
+      <app-icon name="mail" size="32" />
+    </div>
+    <h2>{{ 'newsletter.title' | translate }}</h2>
+    <p>{{ 'newsletter.subtitle' | translate }}</p>
+
+    @if (!submitted()) {
+      <form class="nl-form" (ngSubmit)="onSubmit()">
+        <input
+          type="email"
+          class="nl-input"
+          [placeholder]="'newsletter.emailPlaceholder' | translate"
+          [(ngModel)]="email"
+          name="email"
+          required
+        />
+        <button type="submit" class="nl-btn" [class.loading]="loading()">
+          {{ loading() ? ('newsletter.loading' | translate) : ('newsletter.subscribe' | translate) }}
+        </button>
+      </form>
+      <p class="nl-note">{{ 'newsletter.note' | translate }}</p>
+    } @else {
+      <div class="nl-success" role="status">
+        <span class="nl-success-icon" aria-hidden="true">
+          <app-icon name="star-filled" size="22" />
+        </span>
+        <strong>{{ 'newsletter.successTitle' | translate }}</strong>
+        <p>{{ 'newsletter.successHint' | translate }}</p>
+      </div>
+    }
+  </div>
+</section>

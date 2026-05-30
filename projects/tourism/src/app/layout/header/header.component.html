@@ -1,0 +1,44 @@
+<header class="site-header" [class.scrolled]="scrolled()">
+  <div class="header-inner">
+    <a class="brand" routerLink="/" (click)="closeMenu()">
+      <span class="brand-mark" aria-hidden="true">
+        <app-icon name="lotus" size="28" />
+      </span>
+      <span class="brand-text">
+        <span class="brand-main">{{ 'brand.tagline' | translate }}</span>
+        <span class="brand-sub">{{ 'brand.country' | translate }}</span>
+      </span>
+    </a>
+
+    <nav class="main-nav" [class.open]="menuOpen()">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact:true}" (click)="closeMenu()">
+        {{ 'nav.home' | translate }}
+      </a>
+      <a routerLink="/destinations" routerLinkActive="active" (click)="closeMenu()">
+        {{ 'nav.destinations' | translate }}
+      </a>
+      <a routerLink="/blog" routerLinkActive="active" (click)="closeMenu()">
+        {{ 'nav.blog' | translate }}
+      </a>
+      <a routerLink="/interactive/map" routerLinkActive="active" (click)="closeMenu()">
+        {{ 'nav.map' | translate }}
+      </a>
+      <a routerLink="/interactive/planner" routerLinkActive="active" (click)="closeMenu()">
+        {{ 'nav.planner' | translate }}
+      </a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="lang-btn" (click)="locale.toggle()" [attr.title]="'lang.switch' | translate">
+        @if (locale.currentLang() === 'vi') {
+          {{ 'lang.toEn' | translate }}
+        } @else {
+          {{ 'lang.toVi' | translate }}
+        }
+      </button>
+      <button class="menu-toggle" (click)="toggleMenu()" [attr.aria-expanded]="menuOpen()">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>

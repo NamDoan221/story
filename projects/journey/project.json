@@ -1,0 +1,57 @@
+{
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "name": "journey",
+  "projectType": "application",
+  "generators": {},
+  "sourceRoot": "projects/journey/src",
+  "prefix": "app",
+  "targets": {
+    "build": {
+      "executor": "@angular-devkit/build-angular:application",
+      "options": {
+        "outputPath": "dist/journey",
+        "index": "projects/journey/src/index.html",
+        "polyfills": [],
+        "tsConfig": "projects/journey/tsconfig.app.json",
+        "assets": [
+          {
+            "glob": "**/*",
+            "input": "projects/journey/src/assets",
+            "output": "/assets"
+          }
+        ],
+        "styles": [
+          "projects/journey/src/styles.css"
+        ],
+        "scripts": [],
+        "browser": "projects/journey/src/main.ts"
+      },
+      "configurations": {
+        "production": {
+          "budgets": [
+            { "type": "initial", "maximumWarning": "2mb", "maximumError": "5mb" },
+            { "type": "anyComponentStyle", "maximumWarning": "6kb", "maximumError": "10kb" }
+          ],
+          "outputHashing": "all"
+        },
+        "development": {
+          "optimization": false,
+          "extractLicenses": false,
+          "sourceMap": true,
+          "namedChunks": true
+        }
+      },
+      "defaultConfiguration": "production",
+      "outputs": ["{options.outputPath}"]
+    },
+    "serve": {
+      "executor": "@angular-devkit/build-angular:dev-server",
+      "configurations": {
+        "production": { "buildTarget": "journey:build:production" },
+        "development": { "buildTarget": "journey:build:development" }
+      },
+      "defaultConfiguration": "development",
+      "options": { "port": 4204 }
+    }
+  }
+}

@@ -1,0 +1,155 @@
+<section class="hero">
+  <h1>Angular 21 · Shell &amp; Native Federation</h1>
+  <p class="lead">
+    Shell host + remote <code>mfe1</code> (micro frontend). Trang này minh họa vài điểm nổi bật của v21/v21.1 và
+    pattern <strong>micro-component</strong> (<code>loadRemoteModule</code> + <code>ViewContainerRef</code>).
+  </p>
+</section>
+
+<section class="card">
+  <h2>Kiến trúc Micro Frontend</h2>
+  <ul class="bullets">
+    <li><strong>shell</strong> (4200): đọc <code>assets/federation.manifest.json</code>, chia sẻ dependency qua import maps.</li>
+    <li><strong>mfe1</strong> (4201): expose <code>./Component</code> (route) và <code>./MicroFlightsBadge</code> (widget).</li>
+  </ul>
+  <p class="actions">
+    Route đầy đủ từ remote:
+    <a routerLink="/flights">/flights</a>
+  </p>
+</section>
+
+<section class="card">
+  <h2>Micro-component động</h2>
+  <p>Gắn widget biên dịch riêng vào shell — không cần route con.</p>
+  <button type="button" class="btn-secondary" (click)="injectMicroBadge()">Load widget từ mfe1</button>
+  <ng-container #microHost />
+</section>
+
+<section class="card">
+  <h2>&#64;switch · nhiều case (21.1+)</h2>
+  <p class="row">
+    Gói hiện tại: <code>{{ tier() }}</code>
+    <button type="button" class="btn-inline" (click)="rotateTier()">Đổi gói</button>
+  </p>
+  @switch (tier()) {
+    @case ('free') {}
+    @case ('trial') {
+      <p class="pill warn"><code>free</code> và <code>trial</code> dùng chung một nhánh (fall-through).</p>
+    }
+    @case ('pro') {
+      <p class="pill ok">Pro — Vitest mặc định, MCP stable, Angular Aria developer preview...</p>
+    }
+    @default {
+      <p class="pill">Enterprise.</p>
+    }
+  }
+</section>
+
+<section class="card">
+  <h2>Spread trong &#64;for (21.1+)</h2>
+  <ul>
+    @for (item of [...highlights(), ...moreHighlights()]; track item.id) {
+      <li>{{ item.label }}</li>
+    }
+  </ul>
+</section>
+
+<section class="card">
+  <h2>Signal Forms · <code>[formField]</code> (experimental)</h2>
+  <form class="stack" (submit)="onDemoSubmit($event)">
+    <label class="stack tight">
+      Ghi chú
+      <input type="text" [formField]="demoForm.note" placeholder="Trường bắt buộc" autocomplete="off" />
+    </label>
+    @if (demoForm.note().invalid()) {
+      <small class="error">{{ demoForm.note().errors()[0]?.message }}</small>
+    }
+
+    <label class="stack tight">
+      Liên hệ (tuỳ chọn)
+      <input type="email" [formField]="demoForm.contact" placeholder="you&#64;company.com" autocomplete="off" />
+    </label>
+
+    <button type="submit" class="btn-primary">Log model ra console</button>
+  </form>
+</section>
+
+<section class="card">
+  <h2>UI Library — Base Components (<code>&#64;demo/ui</code>)</h2>
+
+  <div class="ui-demo-grid">
+    <div class="ui-demo-item">
+      <p class="ui-demo-label">UiButtonComponent</p>
+      <ui-button type="primary" (clicked)="openConfirm()">Primary</ui-button>
+      <ui-button type="default" style="margin-left:8px">Default</ui-button>
+      <ui-button type="dashed" style="margin-left:8px">Dashed</ui-button>
+      <ui-button type="default" [loading]="true" style="margin-left:8px">Loading</ui-button>
+    </div>
+
+    <div class="ui-demo-item">
+      <p class="ui-demo-label">UiInputComponent</p>
+      <ui-input
+        placeholder="Nhập nội dung..."
+        [(ngModel)]="demoInputValue"
+        style="max-width: 300px; display: block"
+      />
+      <small>Giá trị: {{ demoInputValue() }}</small>
+    </div>
+
+    <div class="ui-demo-item">
+      <p class="ui-demo-label">UiSelectComponent</p>
+      <ui-select
+        [options]="selectOptions()"
+        placeholder="Chọn framework"
+        [(ngModel)]="demoSelect"
+        style="max-width: 300px; display: block"
+      />
+      <small>Đã chọn: {{ demoSelect() ?? 'chưa chọn' }}</small>
+    </div>
+
+    <div class="ui-demo-item">
+      <p class="ui-demo-label">UiCheckboxComponent</p>
+      <ui-checkbox label="Tôi đồng ý với điều khoản" [(ngModel)]="demoCheckbox" />
+      <small>Trạng thái: {{ demoCheckbox() ? 'Đã chọn' : 'Chưa chọn' }}</small>
+    </div>
+
+    <div class="ui-demo-item">
+      <p class="ui-demo-label">UiDatepickerComponent</p>
+      <ui-datepicker
+        placeholder="Chọn ngày"
+        [(ngModel)]="demoDate"
+        style="max-width: 300px; display: block"
+      />
+    </div>
+  </div>
+</section>
+
+<section class="card">
+  <h2>UI Library — Composite Components</h2>
+
+  <div class="ui-demo-item" style="margin-bottom: 24px">
+    <p class="ui-demo-label">UiSearchFormComponent</p>
+    <ui-search-form
+      [fields]="searchFields()"
+      (search)="onSearch($event)"
+    />
+  </div>
+
+  <div class="ui-demo-item" style="margin-bottom: 24px">
+    <p class="ui-demo-label">UiDataTableComponent</p>
+    <ui-data-table
+      [columns]="tableColumns()"
+      [data]="tableData()"
+      [total]="tableTotal()"
+      [pageIndex]="tablePageIndex()"
+      [loading]="tableLoading()"
+      (pageChange)="onTablePageChange($event)"
+    />
+  </div>
+
+  <div class="ui-demo-item">
+    <p class="ui-demo-label">UiConfirmModalService</p>
+    <ui-button type="primary" (clicked)="openConfirm()">Mở Confirm Modal</ui-button>
+    <ui-button type="default" [style.marginLeft.px]="8" (clicked)="openDeleteConfirm()">Mở Delete Confirm</ui-button>
+  </div>
+</section>

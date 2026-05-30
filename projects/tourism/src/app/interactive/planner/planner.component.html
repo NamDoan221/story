@@ -1,0 +1,230 @@
+<section class="planner-page">
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       BƯỚC 1 — Chọn điểm đến
+  ════════════════════════════════════════════════════════════════════════ -->
+  @if (!selectedDestination()) {
+    <div class="step-one">
+      <h1 class="step-title">{{ 'planner.step1Title' | translate }}</h1>
+      <p class="step-sub">{{ 'planner.step1Sub' | translate }}</p>
+
+      <!-- Search -->
+      <div class="dest-search-bar">
+        <input
+          class="dest-search-input"
+          type="text"
+          [placeholder]="'planner.searchPlaceholder' | translate"
+          [ngModel]="destSearch()"
+          (ngModelChange)="destSearch.set($event)"
+          autocomplete="off"
+        />
+      </div>
+
+      <!-- Grid điểm đến -->
+      <div class="dest-grid">
+        @for (dest of filteredDestinations(); track dest.id) {
+          <button class="dest-card" (click)="selectDestination(dest)">
+            <div class="dest-card-type">
+              @for (type of dest.type; track type) {
+                <span class="dest-type-badge">{{ type }}</span>
+              }
+            </div>
+            <h3 class="dest-card-name">{{ dest.name | localize }}</h3>
+            <p class="dest-card-province">{{ dest.province }}</p>
+            @if (dest.description) {
+              <p class="dest-card-desc">{{ dest.description | localize }}</p>
+            }
+            <span class="dest-card-cta">{{ 'planner.selectCta' | translate }} <app-icon name="arrow-right" size="14" /></span>
+          </button>
+        }
+        @empty {
+          <p class="dest-empty">{{ 'planner.noDestinations' | translate }}</p>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       BƯỚC 2 — Lên lịch hoạt động
+  ════════════════════════════════════════════════════════════════════════ -->
+  @if (selectedDestination(); as dest) {
+    <div class="step-two">
+
+      <!-- Header -->
+      <div class="planner-header">
+        <div class="planner-header-info">
+          <span class="header-dest-name">{{ dest.name | localize }}</span>
+          <span class="header-dest-province">{{ dest.province }}</span>
+        </div>
+        <div class="planner-header-actions">
+          <label class="day-count-label">
+            {{ 'planner.dayCount' | translate }}
+            <input
+              class="day-count-input"
+              type="number"
+              min="1"
+              max="14"
+              [ngModel]="dayCount()"
+              (ngModelChange)="dayCount.set($event)"
+            />
+          </label>
+          <button class="btn-regen" (click)="startPlanning()">
+            <app-icon name="refresh" size="14" />
+            {{ 'planner.regen' | translate }}
+          </button>
+          <button class="btn-change-dest" (click)="changeDestination()">
+            <app-icon name="arrow-left" size="14" />
+            {{ 'planner.changeDest' | translate }}
+          </button>
+        </div>
+      </div>
+
+      <!-- Notice từ quiz/restore -->
+      @if (sourceLabel()) {
+        <div class="planner-notice">{{ sourceLabel() | localize }}</div>
+      }
+
+      <!-- Warnings tổng thể -->
+      @if (planWarnings().length) {
+        <div class="warning-panel">
+          @for (w of planWarnings(); track $index) {
+            <p class="warning-item"><app-icon name="alert" size="14" /> {{ w | localize }}</p>
+          }
+        </div>
+      }
+
+      <!-- Budget tổng -->
+      <div class="budget-summary">
+        <span>{{ 'planner.totalBudget' | translate }}</span>
+        <strong>{{ totalBudgetMin() / 1000 | number:'1.0-0' }}k – {{ totalBudgetMax() / 1000 | number:'1.0-0' }}k VNĐ</strong>
+      </div>
+
+      <!-- ─── Layout: Pool (trái) + Timeline (phải) ─────────────────────── -->
+      <div class="planner-body">
+
+        <!-- Activity Pool -->
+        <aside class="activity-pool">
+          <h2 class="pool-title">{{ 'planner.poolTitle' | translate }}</h2>
+          <input
+            class="act-search"
+            type="text"
+            [placeholder]="'planner.actSearchPlaceholder' | translate"
+            [ngModel]="actSearch()"
+            (ngModelChange)="actSearch.set($event)"
+          />
+
+          @if (!filteredActivities().length) {
+            <p class="pool-empty">{{ 'planner.poolEmpty' | translate }}</p>
+          }
+
+          <div class="activity-list">
+            @for (act of filteredActivities(); track act.id) {
+              <div
+                class="activity-card"
+                draggable="true"
+                (dragstart)="onDragStart(act)"
+              >
+                <div class="act-header">
+                  <span class="act-category">{{ categoryLabel(act) | localize }}</span>
+                  <span class="act-time-badge act-time-{{ act.bestTimeOfDay ?? 'anytime' }}">
+                    {{ timeLabel(act.bestTimeOfDay) | localize }}
+                  </span>
+                </div>
+                <p class="act-title">{{ act.title | localize }}</p>
+                <div class="act-meta">
+                  <span class="meta-item"><app-icon name="clock" size="12" /> {{ act.duration | localize }}</span>
+                  @if (act.estimatedCost.min > 0) {
+                    <span class="meta-item"><app-icon name="wallet" size="12" /> {{ act.estimatedCost.min / 1000 | number:'1.0-0' }}k–{{ act.estimatedCost.max / 1000 | number:'1.0-0' }}k</span>
+                  } @else {
+                    <span class="free-badge">Miễn phí</span>
+                  }
+                </div>
+                <!-- Day picker buttons -->
+                <div class="act-add-row">
+                  @for (day of days(); track $index) {
+                    <button class="btn-add-to-day" (click)="addActivityToDay($index, act)">
+                      +{{ $index + 1 }}
+                    </button>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </aside>
+
+        <!-- Timeline -->
+        <main class="timeline">
+          @for (day of days(); track day.date; let i = $index) {
+            <div
+              class="day-column"
+              (dragover)="$event.preventDefault()"
+              (drop)="onDrop(i)"
+            >
+              <div class="day-header">
+                <span class="day-label">{{ 'planner.day' | translate }} {{ i + 1 }}</span>
+                <span class="day-date">{{ day.date }}</span>
+                <button class="btn-remove-day" title="Xóa ngày" aria-label="Xóa ngày" (click)="removeDay(i)">
+                  <app-icon name="x" size="14" />
+                </button>
+              </div>
+
+              <!-- Budget ngày -->
+              @if (day.activities.length) {
+                <div class="day-budget">
+                  {{ dayBudget(day).min / 1000 | number:'1.0-0' }}k–{{ dayBudget(day).max / 1000 | number:'1.0-0' }}k VNĐ
+                </div>
+              }
+
+              <!-- Activities -->
+              <div class="day-activities">
+                @for (act of day.activities; track act.id) {
+                  <div class="timeline-card act-time-bg-{{ act.bestTimeOfDay ?? 'anytime' }}">
+                    <div class="tl-card-header">
+                      <span class="tl-time-dot act-time-dot-{{ act.bestTimeOfDay ?? 'anytime' }}"></span>
+                      <span class="tl-title">{{ act.title | localize }}</span>
+                      <button class="btn-remove-act" aria-label="Bỏ hoạt động" (click)="removeActivityFromDay(i, act.id)">
+                        <app-icon name="x" size="12" />
+                      </button>
+                    </div>
+                    <div class="tl-meta">
+                      <span class="tl-cat-badge">{{ categoryLabel(act) | localize }}</span>
+                      <span class="meta-item"><app-icon name="clock" size="12" /> {{ act.duration | localize }}</span>
+                      @if (act.estimatedCost.min > 0) {
+                        <span class="meta-item"><app-icon name="wallet" size="12" /> {{ act.estimatedCost.min / 1000 | number:'1.0-0' }}k+</span>
+                      }
+                    </div>
+                    <!-- Service CTA -->
+                    @for (svc of servicesFor(act); track svc.id) {
+                      <button class="svc-chip" (click)="requestLead(svc)">
+                        <app-icon name="mail" size="13" />
+                        {{ svc.title | localize }}
+                      </button>
+                    }
+                  </div>
+                }
+                @empty {
+                  <div class="day-drop-hint">{{ 'planner.dropHint' | translate }}</div>
+                }
+              </div>
+            </div>
+          }
+
+          <!-- Thêm ngày -->
+          <button class="btn-add-day" (click)="addDay()">+ {{ 'planner.addDay' | translate }}</button>
+        </main>
+      </div>
+
+      <!-- Export -->
+      <div class="export-row">
+        <button class="btn-export" (click)="exportText()">
+          <app-icon name="file-text" size="15" /> TXT
+        </button>
+        <button class="btn-export" (click)="exportJson()">
+          <app-icon name="braces" size="15" /> JSON
+        </button>
+      </div>
+
+    </div>
+  }
+
+</section>

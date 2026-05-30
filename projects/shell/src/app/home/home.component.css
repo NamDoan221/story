@@ -1,0 +1,119 @@
+.hero {
+  margin-bottom: 1.5rem;
+}
+
+.lead {
+  max-width: 58rem;
+  line-height: 1.55;
+  color: #243047;
+}
+
+.card {
+  padding: 1rem 1.15rem;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  border: 1px solid #e0e6ef;
+  background: #fafbff;
+}
+
+.card h2 {
+  margin-top: 0;
+  font-size: 1.05rem;
+}
+
+.bullets {
+  padding-left: 1.25rem;
+  margin: 0.35rem 0 0;
+}
+
+.actions {
+  margin: 0.75rem 0 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.pill {
+  display: inline-block;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background: #e8eaf6;
+  margin: 0.35rem 0 0;
+}
+
+.pill.warn {
+  background: #fff3e0;
+  border: 1px solid #ffb74d;
+}
+
+.pill.ok {
+  background: #e8f5e9;
+  border: 1px solid #81c784;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.stack.tight {
+  gap: 0.35rem;
+}
+
+.error {
+  color: #c62828;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-inline {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid transparent;
+}
+
+.btn-primary {
+  background: #3f51b5;
+  color: #fff;
+}
+
+.btn-secondary {
+  background: #fff;
+  border-color: #c5cae9;
+  color: #1a237e;
+}
+
+.btn-inline {
+  padding: 0.25rem 0.55rem;
+  font-size: 0.85rem;
+  background: #eceff1;
+  border-color: #cfd8dc;
+}
+
+.ui-demo-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.ui-demo-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ui-demo-label {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #5c6bc0;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
